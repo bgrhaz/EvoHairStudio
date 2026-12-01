@@ -76,8 +76,8 @@
                 <div class="d-flex justify-content-between align-items-center mb-2">
                   <label class="form-label">Pilih Tanggal Reservasi</label>
                   <input type="date" name="tanggal_reservasi" id="tanggal_reservasi"
-                    class="form-control d-block width-100 reservasi-input" min="{{ date('Y-m-d') }}"
-                    value='{{ date('Y-m-d') }}' required>
+                    class="form-control d-block width-100 reservasi-input" onclick="this.showPicker()"
+                    min="{{ date('Y-m-d') }}" value='{{ date('Y-m-d') }}' required>
                 </div>
                 <!-- Contoh Tampilan Statis Sebelum Terhubung Database -->
 
@@ -112,13 +112,13 @@
 
                 <!-- Tombol Aksi -->
                 <div class="d-flex justify-content-end mt-2 gap-2">
-                  <div class="px-0.5">
+                  <div class="px-0.5" id="btnBatal">
                     <a href="{{ route('halamanPelanggan') }}" class="btn btn-outline-secondary reserve-btn">
                       Batal
                     </a>
                   </div>
                   <div class="">
-                    <button type="submit" class="reserve-btn">
+                    <button type="submit" class="reserve-btn" id="btnReservasi">
                       <i class="bx bx-check-circle me-1"></i> Ajukan Reservasi
                     </button>
                   </div>
@@ -134,8 +134,8 @@
       <!-- 1. Navigasi Tab -->
       <ul class="nav nav-tabs" id="myTab" role="tablist">
         <li class="nav-item" role="presentation">
-          <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-pane" type="button"
-            role="tab" aria-controls="home-pane" aria-selected="true">Portofolio</button>
+          <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-pane"
+            type="button" role="tab" aria-controls="home-pane" aria-selected="true">Portofolio</button>
         </li>
         <li class="nav-item" role="presentation">
           <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-pane"
@@ -205,6 +205,39 @@
     document.addEventListener('DOMContentLoaded', function() {
 
       const tanggalInput = document.getElementById('tanggal_reservasi');
+      const tanggalDiblokir = @json($tanggal_libur);
+      const btnReservasi = document.getElementById('btnReservasi');
+      const btnBatal = document.getElementById('btnBatal');
+
+      // JS UNTUK BLOK HARI LIBUR
+      tanggalInput.addEventListener('change', function() {
+        if (tanggalDiblokir.includes(this.value)) {
+          let tanggalLibur = this.value;
+          this.value = "";
+          btnReservasi.disabled = true;
+          btnReservasi.textContent = `Studio libur pada tanggal ${tanggalLibur}`;
+          btnReservasi.classList.remove('reserve-btn');
+          btnReservasi.classList.add('reserve-btn-danger');
+          btnBatal.classList.add('d-none');
+        } else {
+          btnReservasi.disabled = false;
+          btnReservasi.textContent = "Ajukan Reservasi";
+          btnReservasi.classList.add('reserve-btn');
+          btnReservasi.classList.remove('reserve-btn-danger');
+          btnBatal.classList.remove('d-none');
+          btnBatal.classList.add('d-block');
+        }
+
+      });
+
+
+
+
+      // JS UNTUK BLOK HARI LIBUR END
+
+
+
+
 
       const urlCekJadwal = @json(route('reservasi.cekJadwal', [
               'id' => $barberman->getKey(),

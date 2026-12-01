@@ -875,7 +875,25 @@ footer,
   margin-top: auto;
 }
 
-.reserve-btn:hover {
+/* .reserve-btn:hover {
+  background: #111;
+  color: white;
+} */
+
+.reserve-btn-danger {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: var(--devo-danger);
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s;
+  margin-top: auto;
+}
+
+.reserve-btn-danger:hover {
   background: #111;
   color: white;
 }
@@ -2663,7 +2681,7 @@ body:has(.reservasi-page) {
   background-color: #ffffff !important;
   color: #333333 !important;
 
-  border: 1px solid #dddddd !important;
+  border: 1px solid #848484 !important;
   border-radius: 7px !important;
 
   min-height: 42px;

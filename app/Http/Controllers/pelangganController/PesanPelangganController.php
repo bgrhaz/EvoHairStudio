@@ -19,7 +19,7 @@ class PesanPelangganController extends Controller
     $Pesan = Pesan::where('id_user', $user_id)
       ->where('nama_pengirim', 'Sistem')
       ->orderBy('id_pesan', 'desc')
-      ->get();
+      ->paginate(10);
     return view('content.pelanggan-interface.Pesan', compact('Pesan'));
   }
 

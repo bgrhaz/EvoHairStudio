@@ -10,7 +10,7 @@
       <!-- DAFTAR PESAN -->
       <div class="inbox-card">
         <div class="inbox-card-header">
-          <h4>Daftar Pesan</h4>
+          <h4 class="text-primary">Daftar Pesan</h4>
           <span>3 Pesan</span>
         </div>
 
@@ -29,7 +29,7 @@
             <tbody>
               @foreach ($Pesan as $pesan)
                 <tr>
-                  <td>1</td>
+                  <td>{{ ($Pesan->currentPage() - 1) * $Pesan->perPage() + $loop->iteration }}</td>
                   <td>{{ $pesan->nama_pengirim }}</td>
                   <td>{{ $pesan->subjek }}</td>
                   <td>
@@ -55,6 +55,9 @@
               @endforeach
             </tbody>
           </table>
+          <div>
+            {{ $Pesan->links('pagination::bootstrap-5') }}
+          </div>
         </div>
       </div>
 
@@ -63,7 +66,7 @@
         <div class="help-content">
           <div class="help-icon">✉</div>
 
-          <h4>Membutuhkan bantuan?</h4>
+          <h4 class="text-primary">Membutuhkan bantuan?</h4>
 
           <p>
             Tim kami siap membantu Anda menyelesaikan

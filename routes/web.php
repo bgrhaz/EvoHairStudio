@@ -24,6 +24,7 @@ use App\Http\Controllers\adminController\PesanController;
 use App\Http\Controllers\pelangganController\PesanPelangganController;
 use App\Http\Controllers\barbermanController\PortofolioController;
 use App\Http\Controllers\barbermanController\SertifikatController;
+use App\Http\Controllers\adminController\LiburController;
 
 Route::middleware('guest')->group(function () {
   Route::get('/', [landingController::class, 'index'])->name('landing');
@@ -61,6 +62,9 @@ Route::middleware(['auth', 'role:admin'])->name('admin.')->group(function () {
   Route::get('/HalamanPesan', [PesanController::class, 'index'])->name('halamanPesan');
 
   Route::patch('/HalamanPesan/{id}/dibaca', [PesanController::class, 'tandaiDibaca'])->name('pesan.dibaca');
+  Route::get('/PengaturanStudio', [LiburController::class, 'index'])->name('PengaturanStudio');
+  Route::post('/PengaturanStudio', [LiburController::class, 'store'])->name('SubmitTanggalLibur');
+  Route::get('/PengaturanStudio/{id}', [LiburController::class, 'destroy'])->name('HapusTanggalLibur');
 });
 
 Route::middleware(['auth', 'role:user'])->prefix('pelanggan')->group(function () {

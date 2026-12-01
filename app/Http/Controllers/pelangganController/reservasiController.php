@@ -14,6 +14,9 @@ use Carbon\Carbon;
 use App\Models\Foto;
 use App\Models\Portofolio;
 use App\Models\Sertifikat;
+use App\Models\TanggalLibur;
+use App\Models\Pesan;
+use Illuminate\Support\Facades\Auth;
 
 class reservasiController extends Controller
 {
@@ -40,8 +43,9 @@ class reservasiController extends Controller
 
     $Portofolio = Portofolio::where('id_pegawai', $id)->get();
     $Sertifikat = Sertifikat::where('id_pegawai', $id)->get();
+    $tanggal_libur = TanggalLibur::where('tanggal_libur', '>', now())->pluck('tanggal_libur');
 
-    return view('content.pelanggan-interface.AjukanReservasi', compact('barberman', 'layanan', 'jadwal', 'foto', 'Portofolio', 'Sertifikat'));
+    return view('content.pelanggan-interface.AjukanReservasi', compact('barberman', 'layanan', 'jadwal', 'foto', 'Portofolio', 'Sertifikat', 'tanggal_libur'));
   }
 
   public function cekJadwal(Request $request, $id)
@@ -111,6 +115,25 @@ class reservasiController extends Controller
       'total_bayar' => $total_bayar,
       'status_reservasi' => $status_reservasi,
       'jalur_reservasi' => $jalur
+    ]);
+
+    $user_id = Auth::id();
+    $tanggal_reservasi = $data['tanggal_reservasi'];
+    $subjek = 'Reservasi Berhasil';
+    $pesan = "Reservasi anda telah berhasil diajukan pada\n" .
+      "Tanggal : $tanggal_reservasi \n" .
+      "Pukul : $jam";
+
+
+    Pesan::create([
+      'id_user' => $user_id,
+      'nama_pengirim' => 'Sistem',
+      'email' => '-',
+      'nomor_hp' => '-',
+      'subjek' => $subjek,
+      'pesan' => $pesan,
+      'tanggal' => now(),
+      'dibaca' => 0
     ]);
 
     return redirect()->route('halamanPelanggan');
