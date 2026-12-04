@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin;
 use Illuminate\Support\Facades\Redirect;
 use App\Models\Pesan;
+use App\Models\TanggalLibur;
 
 class Analytics extends Controller
 {
@@ -48,10 +49,12 @@ class Analytics extends Controller
 
     $jadwal = master_jam::all();
 
+    $tanggal_libur = TanggalLibur::where('tanggal_libur', '>', now())->pluck('tanggal_libur');
+
 
     return view(
       'content.admin-interface.dashboards',
-      compact('reservasiOnline', 'barberman', 'jadwal', 'layanan', 'reservasiOffline', 'penghasilan')
+      compact('reservasiOnline', 'barberman', 'jadwal', 'layanan', 'reservasiOffline', 'penghasilan', 'tanggal_libur')
     );
   }
 

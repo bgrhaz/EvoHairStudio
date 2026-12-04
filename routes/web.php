@@ -81,6 +81,7 @@ Route::middleware(['auth', 'role:user'])->prefix('pelanggan')->group(function ()
   Route::get('/HalamanKontak', [kontakController::class, 'index'])->name('kontak');
   Route::post('/KirimPesan', [kontakController::class, 'store'])->name('KirimPesan');
   Route::get('/pesanPelanggan', [PesanPelangganController::class, 'index'])->name('PesanPelanggan');
+  Route::patch('/PesanDibaca/{id}', [PesanPelangganController::class, 'tandaiDibaca'])->name('PesanDibacaPelanggan');
 });
 
 Route::middleware(['auth', 'role:barberman'])->prefix('barberman')->group(function () {
@@ -91,10 +92,13 @@ Route::middleware(['auth', 'role:barberman'])->prefix('barberman')->group(functi
   //   ->name('barberman.foto.destroy');
   Route::get('PengaturanAkun', [PengaturanAkunBarberman::class, 'index'])->name('barberman.PengaturanAkun');
   Route::post('PengaturanAkun/UbahAKun', [PengaturanAkunBarberman::class, 'store'])->name('barberman.UbahAKun');
-  Route::get('/Portofolio', [PortofolioController::class, 'index'])->name('barberman.protofolio');
+  Route::get('/Portofolio', [PortofolioController::class, 'index'])->name('barberman.portofolio');
   Route::post('/Portofolio', [PortofolioController::class, 'store'])->name('barberman.portofolio.submit');
   Route::get('/Sertifikat', [SertifikatController::class, 'index'])->name('barberman.sertifikat');
   Route::post('/Sertifikat', [SertifikatController::class, 'store'])->name('barberman.sertifikat.submit');
+
+  Route::get('/Portofolio/{id}', [PortofolioController::class, 'destroy'])->name('barberman.portofolio.destroy');
+  Route::get('/Sertifikat/{id}', [SertifikatController::class, 'destroy'])->name('barberman.sertifikat.destroy');
 });
 
 Route::middleware(['auth'])->group(function () {

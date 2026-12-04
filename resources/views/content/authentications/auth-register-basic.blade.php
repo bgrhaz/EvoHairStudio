@@ -16,14 +16,18 @@
           <div class="app-brand justify-content-center mt-5">
             <a href="{{ url('/') }}" class="app-brand-link gap-3">
               <span class="app-brand-logo demo">@include('_partials.macros')</span>
-              <span class="app-brand-text demo text-heading fw-semibold">{{ config('variables.templateName') }}</span>
+              {{-- <span class="app-brand-text demo text-heading fw-semibold">{{ config('variables.templateName') }}</span> --}}
             </a>
           </div>
           <!-- /Logo -->
           <div class="card-body mt-1">
-            <h4 class="mb-1">Adventure starts here 🚀</h4>
-            <p class="mb-5">Make your app management easy and fun!</p>
-
+            <h4 class="mb-1">Petualangan dimulai dari sini 🚀</h4>
+            <p class="mb-5">Lengkapilah data anda untuk membuat akun</p>
+            @error('email')
+              <div style="color: red; font-size: 14px; margin-top: 4px;">
+                {{ $message }}
+              </div>
+            @enderror
             <form id="formAuthentication" class="mb-5" action="{{ route('auth-register-user') }}" method="POST">
               @csrf
               <div class="form-floating form-floating-outline mb-5 form-control-validation">
@@ -49,7 +53,7 @@
                   <div class="form-floating form-floating-outline">
                     <input type="password" id="password" class="form-control" name="password" placeholder=" "
                       aria-describedby="password" required />
-                    <label for="password">Password</label>
+                    <label for="password">Kata Sandi</label>
                   </div>
                   <span class="input-group-text cursor-pointer"><i
                       class="icon-base ri ri-eye-off-line icon-20px"></i></span>
@@ -60,19 +64,18 @@
                 <div class="form-check mb-0">
                   <input class="form-check-input" type="checkbox" id="terms-conditions" name="terms" required />
                   <label class="form-check-label" for="terms-conditions">
-                    I agree to
-                    <a href="javascript:void(0);">privacy policy & terms</a>
+                    <a href="javascript:void(0);">Saya menyetujui Kebijakan Privasi & Ketentuan</a>
                   </label>
                 </div>
               </div>
               <input type="hidden" name="role" value="user">
-              <button class="btn btn-primary d-grid w-100 mb-5">Sign up</button>
+              <button class="btn btn-primary d-grid w-100 mb-5">Daftar Akun</button>
             </form>
 
             <p class="text-center mb-5">
-              <span>Already have an account?</span>
-              <a href="{{ url('auth/login-basic') }}">
-                <span>Sign in instead</span>
+              <span>Sudah memiliki akun?</span>
+              <a href="{{ route('login') }}">
+                <span>Masuk disini</span>
               </a>
             </p>
           </div>

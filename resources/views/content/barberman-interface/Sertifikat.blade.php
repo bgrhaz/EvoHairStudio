@@ -67,21 +67,35 @@
       <div class="card-body mt-5">
         <div class="row">
           @foreach ($Sertifikat as $sertifikat)
-            <div class="">
-              <div class="card-body border rounded object-fit-contain portofolio-content">
-                <img src="{{ $sertifikat?->foto ? asset('storage/' . $sertifikat->foto) : '' }}" alt=""
-                  class="card-img-top rounded" style="height: 350px;">
-                <h6 class="card-header mt-2 mx-2">{{ $sertifikat->judul }}</h6>
-                <p class="hero-description mx-2">{{ $sertifikat->deskripsi }}</p>
-              </div>
+            <div onclick="MunculButton({{ $sertifikat->id_sertifikat }})">
+              <form action="{{ route('barberman.sertifikat.destroy', $sertifikat->id_sertifikat) }}" method="get">
+                <div class="card-body border rounded object-fit-contain portofolio-content position-relative"
+                  id="cardSertifikat-{{ $sertifikat->id_sertifikat }}">
+
+                  <button class="btn btn-danger position-absolute d-none w-5 btnHapus"
+                    style="right: 1px; height: 0.3%; width: 0.3%; font-size: 10px; z-index: 5;"
+                    id="btnHapus-{{ $sertifikat->id_sertifikat }}">x</button>
+
+                  <img src="{{ $sertifikat?->foto ? asset('storage/' . $sertifikat->foto) : '' }}" alt=""
+                    class="card-img-top rounded" style="height: 350px;">
+                  <h6 class="card-header mt-2 mx-2">{{ $sertifikat->judul }}</h6>
+                  <p class="hero-description mx-2">{{ $sertifikat->deskripsi }}</p>
+                </div>
+              </form>
             </div>
           @endforeach
         </div>
       </div>
-
-
-
     </div>
   </div>
+
+  <script>
+    function MunculButton(id) {
+      const btnHapus = document.getElementById('btnHapus-' + id);
+      const card = document.getElementById('cardSertifikat-' + id);
+      btnHapus.classList.toggle('d-none');
+      card.classList.toggle('border-line');
+    }
+  </script>
 
 @endsection

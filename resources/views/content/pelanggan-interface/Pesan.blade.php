@@ -1,6 +1,78 @@
 @extends('layouts.pelanggan-layout.app')
 
+@php
+  use Illuminate\Support\Facades\Auth;
+  use App\Models\Pesan;
 
+  $user_id = Auth::id();
+  $JumlahPesan = Pesan::where('id_user', $user_id)->where('nama_pengirim', 'Sistem')->where('dibaca', 0)->get();
+@endphp
+
+@section('page-script')
+  @vite(['resources/assets/js/dashboards-analytics.js'])
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const pengirim = document.getElementById('namaPengirim');
+      const subjek = document.getElementById('subjekPesan');
+      const tanggal = document.getElementById('tanggalPesan');
+      const pesan = document.getElementById('isiPesan');
+      const notifBadge = document.getElementById('notif-pelanggan');
+
+      const modal = document.getElementById('messageModal');
+
+      modal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+
+        const dataPengirim = button.getAttribute('data-pengirim');
+        const dataSubjek = button.getAttribute('data-subjek');
+        const dataTanggal = button.getAttribute('data-tanggal');
+        const dataPesan = button.getAttribute('data-pesan');
+        const url = button.getAttribute('data-url');
+        const id = button.getAttribute('data-id');
+        let notifUpdate = Number(notifBadge.innerText);
+
+        pengirim.textContent = dataPengirim;
+        subjek.textContent = dataSubjek;
+        tanggal.textContent = dataTanggal;
+        pesan.textContent = dataPesan;
+
+
+        fetch(url, {
+          method: 'PATCH',
+          headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          }
+        }).then(response => response.json()).then(data => {
+          if (data.success) {
+            const badge = document.getElementById(`badge-${id}`);
+
+            if (badge && badge.classList.contains('unread')) {
+              if (notifUpdate > 0) {
+                notifBadge.innerText = notifUpdate - 1;
+              } else if (notifUpdate == 0) {
+                notifBadge.classList.remove('notif-pelanggan');
+                notifBadge.innerHTML = '';
+              }
+
+              badge.classList.replace('unread', 'read');
+              badge.innerText = 'Sudah Dibaca';
+            }
+
+
+          }
+        }).catch(error => {
+          console.error('Terjadi kesalahan:', error);
+        });
+
+      });
+
+
+
+    });
+  </script>
+@endsection
 
 @section('content')
   <div class="inbox-page">
@@ -11,7 +83,6 @@
       <div class="inbox-card">
         <div class="inbox-card-header">
           <h4 class="text-primary">Daftar Pesan</h4>
-          <span>3 Pesan</span>
         </div>
 
         <div class="table-responsive">
@@ -34,11 +105,11 @@
                   <td>{{ $pesan->subjek }}</td>
                   <td>
                     @if ($pesan->dibaca == 0)
-                      <span class="badge-status unread">
+                      <span class="badge-status unread" id="badge-{{ $pesan->id_pesan }}">
                         Belum Dibaca
                       </span>
                     @else
-                      <span class="badge-status read">
+                      <span class="badge-status read" id="">
                         Sudah Dibaca
                       </span>
                     @endif
@@ -47,7 +118,8 @@
                   <td>
                     <button class="btn-read" data-bs-toggle="modal" data-bs-target="#messageModal"
                       data-pengirim="{{ $pesan->nama_pengirim }}" data-subjek="{{ $pesan->subjek }}"
-                      data-tanggal="{{ $pesan->tanggal }}" data-pesan="{{ $pesan->pesan }}">
+                      data-tanggal="{{ $pesan->tanggal }}" data-pesan="{{ $pesan->pesan }}"
+                      data-url="{{ route('PesanDibacaPelanggan', $pesan->id_pesan) }}" data-id="{{ $pesan->id_pesan }}">
                       Baca
                     </button>
                   </td>
@@ -146,30 +218,4 @@
       </div>
     </div>
   </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const pengirim = document.getElementById('namaPengirim');
-      const subjek = document.getElementById('subjekPesan');
-      const tanggal = document.getElementById('tanggalPesan');
-      const pesan = document.getElementById('isiPesan');
-
-      const modal = document.getElementById('messageModal');
-
-      modal.addEventListener('show.bs.modal', function(event) {
-        const button = event.relatedTarget;
-
-        const dataPengirim = button.getAttribute('data-pengirim');
-        const dataSubjek = button.getAttribute('data-subjek');
-        const dataTanggal = button.getAttribute('data-tanggal');
-        const dataPesan = button.getAttribute('data-pesan');
-
-        pengirim.textContent = dataPengirim;
-        subjek.textContent = dataSubjek;
-        tanggal.textContent = dataTanggal;
-        pesan.textContent = dataPesan;
-
-      });
-    });
-  </script>
 @endsection

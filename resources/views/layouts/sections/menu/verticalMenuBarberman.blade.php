@@ -4,11 +4,11 @@
 <aside id="layout-menu" class="layout-menu menu-vertical menu">
 
   <!-- ! Hide app brand if navbar-full -->
-  <div class="app-brand demo">
-    <a href="{{ url('/') }}" class="app-brand-link">
-      <span class="app-brand-logo demo me-1">@include('_partials.macros')</span>
-      <span class="app-brand-text demo menu-text fw-semibold ms-2">Evo</span>
-    </a>
+  <div class="app-brand demo d-flex justify-content-center witdh-100 mb-5">
+    <div class="app-brand-link justify-content-center w-100 mt-5">
+      @include('_partials.macros')
+      {{-- <span class="app-brand-text demo menu-text fw-semibold ms-2">Evo</span> --}}
+    </div>
 
     <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
       <i class="menu-toggle-icon d-xl-inline-block align-middle"></i>

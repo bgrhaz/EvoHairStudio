@@ -2942,3 +2942,33 @@ body:has(.reservasi-page) {
     padding: 15px 0 0;
   }
 }
+
+.btn-pesan-pelanggan {
+  position: relative;
+}
+
+.notif-pelanggan {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e53935;
+  color: #fff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  border-radius: 50px;
+}
+
+.border-line :not(.btnHapus) {
+  filter: brightness(50%) !important;
+}

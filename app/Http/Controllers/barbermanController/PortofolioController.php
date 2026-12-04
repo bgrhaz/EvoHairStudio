@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Pegawai;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Portofolio;
+use Illuminate\Support\Facades\Storage;
 
 class PortofolioController extends Controller
 {
@@ -55,7 +56,7 @@ class PortofolioController extends Controller
       'deskripsi' => $deskripsi
     ]);
 
-    return redirect()->route('barberman.protofolio');
+    return redirect()->route('barberman.portofolio');
   }
 
   /**
@@ -85,8 +86,16 @@ class PortofolioController extends Controller
   /**
    * Remove the specified resource from storage.
    */
-  public function destroy(string $id)
+  public function destroy($id)
   {
-    //
+    $Portofolio = Portofolio::findOrFail($id);
+
+    if ($Portofolio->foto && Storage::disk('public')->exists($Portofolio->foto)) {
+      Storage::disk('public')->delete($Portofolio->foto);
+    }
+
+    $Portofolio->delete();
+
+    return redirect()->route('barberman.portofolio');
   }
 }

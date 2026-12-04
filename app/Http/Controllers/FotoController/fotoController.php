@@ -30,17 +30,29 @@ class fotoController extends Controller
    */
   public function store(Request $request)
   {
-    $user_id = Auth::id();
+
     $request->validate([
       'foto' => 'required|image|mimes:png,jpg,jpeg|max:2048'
     ]);
+
+    $user_id = Auth::id();
+
+    //Menghapus foto jika sebelumnya memiliki foto profil
+    $fotoLama = Foto::where('user_id', $user_id)->first();
+    if ($fotoLama) {
+      if ($fotoLama->foto && Storage::disk('public')->exists($fotoLama->foto)) {
+        Storage::disk('public')->delete($fotoLama->foto);
+        $fotoLama->delete();
+      }
+    }
 
     $path = $request->file('foto')->store('fotos', 'public');
     Foto::create([
       'user_id' => $user_id,
       'foto' => $path
     ]);
-    return redirect()->route('barberman.foto');
+
+    return redirect()->route('barberman.foto')->with('success', 'Foto profil berhasil diperbarui.');
   }
 
 

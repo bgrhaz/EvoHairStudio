@@ -14,6 +14,45 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {
+      //Mengirimkan Pesan Pembatalan Reservasi Online - Start
+      const modalPembatalanReservasi = document.getElementById('modalPembatalanReservasi');
+      const tdNama = document.getElementById('tdNama');
+      const tdAntrian = document.getElementById('tdAntrian');
+      const tdJadwal = document.getElementById('tdJadwal');
+      const tdPaket = document.getElementById('tdPaket');
+      const inputIdPelanggan = document.getElementById('id_pelanggan_pembatalan');
+      const inputTanggalReservasi = document.getElementById('input_tanggal_reservasi');
+      const inputPaketLayanan = document.getElementById('paket_layanan');
+      const inputJamMulai = document.getElementById('jam_mulai');
+      const inputJamSelesai = document.getElementById('jam_selesai');
+      const formPembatalanReservasi = document.getElementById('form-pembatalan-reservasi');
+      let url = `{{ route('admin.pembatalanReservasi', ':id') }}`
+
+      modalPembatalanReservasi.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const id = button.getAttribute('data-id');
+        const nama = button.getAttribute('data-nama');
+        const antrian = button.getAttribute('data-antrian');
+        const mulai = button.getAttribute('data-jadwal-mulai');
+        const selesai = button.getAttribute('data-jadwal-selesai');
+        const paket = button.getAttribute('data-paket-layanan');
+        const idReservasi = button.getAttribute('data-id-reservasi');
+        const tanggalReservasi = button.getAttribute('data-tanggal-reservasi');
+
+        tdNama.innerText = nama;
+        tdAntrian.innerText = antrian;
+        tdJadwal.innerText = `Mulai: ${mulai} \nSelesai: ${selesai}`;
+        tdPaket.innerText = paket;
+        inputIdPelanggan.value = id;
+        inputTanggalReservasi.value = tanggalReservasi;
+        inputPaketLayanan.value = paket;
+        inputJamMulai.value = mulai;
+        inputJamSelesai.value = selesai;
+
+        url = url.replace(':id', idReservasi);
+        formPembatalanReservasi.action = url;
+      });
+      //Mengirimkan Pesan Pembatalan Reservasi Online - End
 
       const modalBayar = document.getElementById('modalBayar');
 
@@ -215,6 +254,30 @@
       document.getElementById('modalInputWalkIn')
         .addEventListener('shown.bs.modal', cekJadwal);
 
+
+      //Blokir input reservasi hari libur - Start
+      const tanggalDiblokir = @json($tanggal_libur);
+      const btnReservasi = document.getElementById('btnReservasi');
+
+      tanggalInput.addEventListener('change', function() {
+        if (tanggalDiblokir.includes(this.value)) {
+          let tanggalLibur = this.value;
+          btnReservasi.classList.remove('btn-primary');
+          btnReservasi.classList.add('btn-danger');
+          btnReservasi.disabled = true;
+          btnReservasi.textContent = `Studio Libur pada ${tanggalLibur}`;
+        } else {
+          btnReservasi.disabled = false;
+          btnReservasi.classList.add('btn-primary');
+          btnReservasi.classList.remove('btn-danger');
+          btnReservasi.textContent = 'Ajukan Reservasi';
+        }
+
+
+      })
+
+      //Blokir input reservasi hari libur - End
+
     });
   </script>
 
@@ -348,10 +411,15 @@
                         Bayar
                       </button>
 
-                      <form action="{{ route('admin.pembatalanReservasi', $pelanggan->id_reservasi) }}" method="GET">
-                        <button type="submit" class="btn btn-xs btn-danger">Batal</button>
-                      </form>
-
+                      <button type="button" class="btn btn-xs btn-danger" data-bs-toggle="modal"
+                        data-bs-target="#modalPembatalanReservasi" data-id="{{ $pelanggan->id_pelanggan }}"
+                        data-nama="{{ $pelanggan->nama_pelanggan }}" data-antrian="{{ $pelanggan->kode_reservasi }}"
+                        data-jadwal-mulai="{{ $pelanggan->jam_mulai }}"
+                        data-jadwal-selesai="{{ $pelanggan->jam_selesai }}"
+                        data-paket-layanan="{{ $pelanggan->nama_layanan }}"
+                        data-id-reservasi="{{ $pelanggan->id_reservasi }}"
+                        data-tanggal-reservasi="{{ $pelanggan->tanggal_reservasi }}"
+                        data-paket-layanan="{{ $pelanggan->nama_layanan }}">Batal</button>
                     </div>
                   </td>
                 </tr>
@@ -425,6 +493,63 @@
 
             </tbody>
           </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Pembatalan Reservasi Online -->
+    <div class="modal fade" id="modalPembatalanReservasi" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h5 class="modal-title">Berikan Pesan Kepada Pelanggan</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal">x</button>
+          </div>
+
+          <div class="modal-body">
+            <div class="table-responsive">
+
+              <form action="" id="form-pembatalan-reservasi" method="get">
+
+
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <td>Nama</td>
+                      <td>Antrian</td>
+                      <td>Jadwal</td>
+                      <td>Paket</td>
+                    </tr>
+                  </thead>
+                  <tr>
+                    <td id="tdNama">Muhammad Rhazmi</td>
+                    <td id="tdAntrian">A-019</td>
+                    <td id="tdJadwal">
+                      Mulai: 11:00:00
+                      Selesai: 11:45:00
+                    </td>
+                    <td id="tdPaket">Paket Basic - Rp 45.000 (45 Menit)</td>
+                  </tr>
+                </table>
+                <div class="d-flex flex-row h-2.5">
+                  <input type="hidden" name="id_pelanggan" id="id_pelanggan_pembatalan" value="">
+                  <input type="hidden" name="tanggal_reservasi" id="input_tanggal_reservasi">
+                  <input type="hidden" name="paket_layanan" id="paket_layanan">
+                  <input type="hidden" name="jam_mulai" id="jam_mulai">
+                  <input type="hidden" name="jam_selesai" id="jam_selesai">
+                  <input type="text" name="pesanPembatalan" class="form-control form-control-lg">
+                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">x</button>
+                  <button type="submit" class="btn btn-danger">Membatalkan Reservasi</button>
+
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="modal-footer">
+
+          </div>
+
         </div>
       </div>
     </div>
@@ -521,7 +646,7 @@
                 Batal
               </button>
 
-              <button type="submit" class="btn btn-primary">
+              <button type="submit" class="btn btn-primary" id="btnReservasi">
                 Ajukan Reservasi
               </button>
             </div>

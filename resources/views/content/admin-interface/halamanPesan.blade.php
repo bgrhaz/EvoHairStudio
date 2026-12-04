@@ -47,27 +47,27 @@
           .then(response => response.json())
           .then(data => {
             if (data.success) {
-              namaPengirim.textContent = nama;
-              emailPengirim.textContent = email;
-              tanggalPesan.innerHTML = `<i class="ti ti-calendar"></i> ${tanggal}`;
-              subjekPesan.textContent = subjek;
-              pesanPengirim.textContent = pesan;
-              let notifAwal = Number(notif.innerText);
-              if (notifAwal > 0) {
-                let notifAkhir = notifAwal - 1;
-                if (notifAkhir == 0) {
-                  notif.classList.remove('notif');
-                  notif.innerHTML = '';
-                } else {
-                  notif.innerHTML = notifAkhir;
-                }
-              }
-
               const badge = document.getElementById(`badge-${id}`);
 
               if (badge && badge.classList.contains('bg-danger')) {
                 badge.classList.replace('bg-danger', 'bg-success');
                 badge.textContent = 'Sudah Dibaca';
+                namaPengirim.textContent = nama;
+                emailPengirim.textContent = email;
+                tanggalPesan.innerHTML = `<i class="ti ti-calendar"></i> ${tanggal}`;
+                subjekPesan.textContent = subjek;
+                pesanPengirim.textContent = pesan;
+
+                let notifAwal = Number(notif.innerText);
+                if (notifAwal > 0) {
+                  let notifAkhir = notifAwal - 1;
+                  if (notifAkhir == 0) {
+                    notif.classList.remove('notif');
+                    notif.innerHTML = '';
+                  } else {
+                    notif.innerHTML = notifAkhir;
+                  }
+                }
               }
             }
           })

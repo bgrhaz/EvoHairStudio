@@ -230,14 +230,7 @@
 
       });
 
-
-
-
       // JS UNTUK BLOK HARI LIBUR END
-
-
-
-
 
       const urlCekJadwal = @json(route('reservasi.cekJadwal', [
               'id' => $barberman->getKey(),

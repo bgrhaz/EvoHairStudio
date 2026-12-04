@@ -17,6 +17,16 @@ class RegisterBasic extends Controller
 
   public function store(Request $request)
   {
+
+    $request->validate([
+        'email'    => 'required|email|unique:user,email', // Format: unique:nama_tabel,nama_kolom
+    ], [
+        // 2. Custom pesan error dalam bahasa Indonesia (opsional)
+        'email.unique'   => 'Email ini sudah digunakan, silakan gunakan email lain.',
+        'email.required' => 'Email wajib diisi.',
+        'email.email'    => 'Format email tidak valid.',
+    ]);
+
     $data['role'] = $request->role;
     $data['namaLengkap'] = $request->namaLengkap;
     $data['username'] = $request->username;
@@ -24,8 +34,8 @@ class RegisterBasic extends Controller
     $data['nomor_hp'] = $request->nomor_hp;
 
     $data['password'] =  Hash::make($request->password);
-    $user = User::create($data);
 
+    $user = User::create($data);
     $user_id = $user->user_id;
     Pelanggan::create([
       'user_id' => $user_id,

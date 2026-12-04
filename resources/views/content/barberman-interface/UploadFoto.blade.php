@@ -26,6 +26,12 @@
 
     <div class="col-md-6">
       <div class="card d-flex align-items-center m-2 p-3 h-100">
+        @if (session('success'))
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        @endif
         <h5>Ganti Foto Profil</h5>
         <p>Agar tampilan makin kece</p>
         <form action="{{ route('barberman.foto.upload') }}" method="post" enctype="multipart/form-data">

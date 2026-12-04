@@ -1,9 +1,9 @@
 @php
-  $width = $width ?? '60';
-  $height = $height ?? '48';
+  $width = $width ?? '90';
+  $height = $height ?? '68';
 @endphp
 
-<span class="text-primary">
+<div class="">
   <img src="{{ asset('assets/json/img/logo.png') }}" alt="Logo" width="{{ $width }}"
     height="{{ $height }}">
-</span>
+</div>

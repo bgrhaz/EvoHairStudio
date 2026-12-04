@@ -1,5 +1,9 @@
 @php
   use Illuminate\Support\Facades\Auth;
+  use App\Models\Pesan;
+
+  $user_id = Auth::id();
+  $JumlahPesan = Pesan::where('id_user', $user_id)->where('nama_pengirim', 'Sistem')->where('dibaca', 0)->get();
 @endphp
 
 <div class="navbar-container">
@@ -18,8 +22,14 @@
       <span>Kontak</span>
     </a>
 
-    <a href="{{ route('PesanPelanggan') }}" class="btn-pelanggan">
+    <a href="{{ route('PesanPelanggan') }}" class="btn-pelanggan btn-pesan-pelanggan">
       <span>Pesan</span>
+      @if (count($JumlahPesan) > 0)
+        <span class="notif-pelanggan" id="notif-pelanggan">{{ count($JumlahPesan) }}</span>
+      @else
+        <span class="" id="notif-pelanggan"></span>
+      @endif
+
     </a>
 
 

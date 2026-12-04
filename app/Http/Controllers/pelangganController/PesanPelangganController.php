@@ -23,9 +23,20 @@ class PesanPelangganController extends Controller
     return view('content.pelanggan-interface.Pesan', compact('Pesan'));
   }
 
-  /**
-   * Show the form for creating a new resource.
-   */
+  public function tandaiDibaca($id)
+  {
+    $pesan = Pesan::findOrFail($id);
+
+    $pesan->update([
+      'dibaca' => 1
+    ]);
+
+    return response()->json([
+      'success' => true
+    ]);
+  }
+
+
   public function create()
   {
     //
