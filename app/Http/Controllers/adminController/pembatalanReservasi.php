@@ -20,8 +20,11 @@ class pembatalanReservasi extends Controller
       $reservasi->delete();
     }
 
-    if ($request) {
-      $id_pelanggan = $request->id_pelanggan;
+    $id_pelanggan = $request->id_pelanggan;
+    $pelanggan = Pelanggan::find($id_pelanggan);
+
+    if ($pelanggan) {
+
       $pesan = $request->pesanPembatalan;
 
       $pelanggan = Pelanggan::where('id_pelanggan', $id_pelanggan)->first();
