@@ -1,302 +1,609 @@
+
 @extends('layouts.pelanggan-layout.app')
 
 @section('title', 'Ajukan Reservasi')
 
 @section('content')
-  <div class="container-xxl flex-grow-1 container-p-y reservasi-page">
-    <!-- Header & Tombol Kembali -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <div class="reservasi-head">
-        <h4 class="fw-bold mb-1">Form Pengajuan Reservasi</h4>
-        <p class="text-muted mb-0">Lengkapi detail layanan dan jadwal reservasi Anda</p>
-      </div>
+
+<div class="reservasi-page">
+
+    <!-- HEADER -->
+    <div class="reservasi-header">
+        <div>
+            <span class="reservasi-eyebrow">DIMENSI EVO HAIR STUDIO</span>
+            <h2>Form Pengajuan Reservasi</h2>
+            <p>Temukan gaya terbaikmu bersama barberman pilihan.</p>
+        </div>
+
+        <a href="{{ route('halamanPelanggan') }}" class="back-home-btn">
+            <i class="ri-arrow-left-line"></i>
+            Kembali
+        </a>
     </div>
 
+    <!-- FORM AREA -->
     <div class="row g-4">
-      <!-- Kolom Kiri: Profil Barberman yang Dipilih -->
-      <div class="col-12 col-md-4">
-        <div class="card-reservasi text-center h-100 barber-card">
-          <div class="card-header">
-            <span class="badge bg-label-primary">Barberman Pilihan</span>
-          </div>
-          <div class="card-body d-flex flex-column align-items-center justify-content-center">
-            <div class="mb-3">
-              <img
-                src="{{ $foto?->foto ? asset('storage/' . $foto->foto) : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGObwesziwXc9pgxqwuh1F4rMKnD3IbDb0A6K9HFYNHw&s=10' }}"
-                alt="Foto Barberman" class="rounded-circle object-fit-cover border border-2 border-primary" width="110"
-                height="110">
-            </div>
-            <h5 class="card-title mb-1">{{ $barberman->nama_pegawai }}</h5>
-            <span class="badge bg-label-success mb-2">Aktif</span>
-            <div class="barber-description">
-              <p>Lorem ipsum dolor sit amet consectetur...</p>
 
-              <p>Facere numquam eius sit modi quos non...</p>
+        <!-- PROFIL BARBERMAN -->
+        <div class="col-12 col-lg-4">
+            <div class="barber-profile-card">
 
-              <p>Nihil doloribus facilis minima adipisci...</p>
-            </div>
-          </div>
-        </div>
-      </div>
+                <div class="profile-image-wrapper">
+                    <img
+                        src="{{ $foto?->foto
+                            ? asset('storage/' . $foto->foto)
+                            : 'https://i.pinimg.com/originals/75/4d/35/754d3502a5b2bd7007e4eef9fc8fac25.jpg' }}"
+                        alt="Foto {{ $barberman->nama_pegawai }}"
+                        class="reservation-barber-photo">
 
-      <!-- Kolom Kanan: Form Detail Reservasi -->
-      <div class="col-12 col-md-8">
-        <div class="card h-100 barber-card">
-          <div class="card-header">
-            <h5 class="mb-0 text-reservasi">Detail Reservasi</h5>
-          </div>
-          <div class="card-body">
-
-            <form action="{{ route('AjukanReservasi') }}" method="POST">
-              @csrf
-              <!-- Input tersembunyi untuk ID Barberman -->
-              <input type="hidden" name="id_pegawai" value="{{ $barberman->id_pegawai }}">
-              <input type="hidden" name="user_id" value="{{ Auth::user()->user_id }}">
-
-              <!-- Nama Pelanggan (Otomatis dari user login) -->
-              <div class="mb-3">
-                <label for="namaPelanggan" class="form-label">Nama Pelanggan</label>
-                <input type="text" class="form-control reservasi-input" id="namaPelanggan" name="nama_pelanggan"
-                  value="{{ Auth::user()->namaLengkap ?? '' }}" placeholder="Masukkan nama lengkap Anda" readonly>
-              </div>
-
-              <!-- Pilih Paket Layanan -->
-              <div class="mb-3">
-                <label for="paketLayanan" class="form-label">Pilih Paket Layanan</label>
-                <select class="form-select reservasi-input" id="paketLayanan" name="id_layanan" required>
-                  <option value="" selected disabled>-- Pilih Paket Layanan --</option>
-                  @foreach ($layanan as $pilihan)
-                    <option value="{{ $pilihan->id_layanan }}">{{ $pilihan->nama_layanan }}</option>
-                  @endforeach
-                </select>
-              </div>
-
-              <!-- Pilih Tanggal Reservasi Hari Ini -->
-              <div class="mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <label class="form-label">Pilih Tanggal Reservasi</label>
-                  <input type="date" name="tanggal_reservasi" id="tanggal_reservasi"
-                    class="form-control d-block width-100 reservasi-input" onclick="this.showPicker()"
-                    min="{{ date('Y-m-d') }}" value='{{ date('Y-m-d') }}' required>
-                </div>
-                <!-- Contoh Tampilan Statis Sebelum Terhubung Database -->
-
-                <div class="row g-2">
-                  <small class="text-muted">Pilih jam yang tersedia</small>
-
-                  @foreach ($jadwal as $jam)
-                    @if ($jam->id_jadwal)
-                      <div class="col-4 col-sm-3">
-                        <input type="radio" class="btn-check" name="id_jadwal" id="jadwal-{{ $loop->index }}"
-                          value="{{ $jam->id_jadwal }}" data-jadwal="{{ $jam->id_jadwal }}" data-barber-available="1"
-                          required>
-
-                        <label class="btn btn-outline-primary w-100" id="label-jadwal-{{ $loop->index }}"
-                          for="jadwal-{{ $loop->index }}">
-                          {{ $jam->jam }}
-                        </label>
-                      </div>
-                    @else
-                      <div class="col-4 col-sm-3">
-                        <input type="radio" class="btn-check" name="id_jadwal" id="jadwal-{{ $loop->index }}"
-                          value="" data-jadwal="" data-barber-available="0" disabled>
-
-                        <label class="btn btn-outline-danger w-100" id="label-jadwal-{{ $loop->index }}"
-                          for="jadwal-{{ $loop->index }}">
-                          {{ $jam->jam }}
-                        </label>
-                      </div>
-                    @endif
-                  @endforeach
+                    <span class="profile-status">
+                        <span></span> Aktif
+                    </span>
                 </div>
 
-                <!-- Tombol Aksi -->
-                <div class="d-flex justify-content-end mt-2 gap-2">
-                  <div class="px-0.5" id="btnBatal">
-                    <a href="{{ route('halamanPelanggan') }}" class="btn btn-outline-secondary reserve-btn">
-                      Batal
-                    </a>
-                  </div>
-                  <div class="">
-                    <button type="submit" class="reserve-btn" id="btnReservasi">
-                      <i class="bx bx-check-circle me-1"></i> Ajukan Reservasi
-                    </button>
-                  </div>
-                </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
+                <div class="profile-information">
 
-    <div class="container mt-5 bg-black rounded">
+                    <span class="barber-role">PROFESSIONAL BARBER</span>
 
-      <!-- 1. Navigasi Tab -->
-      <ul class="nav nav-tabs" id="myTab" role="tablist">
-        <li class="nav-item" role="presentation">
-          <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home-pane"
-            type="button" role="tab" aria-controls="home-pane" aria-selected="true">Portofolio</button>
-        </li>
-        <li class="nav-item" role="presentation">
-          <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-pane"
-            type="button" role="tab" aria-controls="profile-pane" aria-selected="false">Sertifikat</button>
-        </li>
+                    <h3>{{ $barberman->nama_pegawai }}</h3>
 
-      </ul>
+                    <p class="profile-subtitle">
+                        Barberman DIMENSI EVO HAIR STUDIO
+                    </p>
 
-      <!-- 2. Konten Tab -->
-      <div class="tab-content border border-top-0 p-3 rounded-bottom" id="myTabContent">
-        {{-- CONTENT PORTOFOLIO --}}
-        <div class="tab-pane fade show active" id="home-pane" role="tabpanel" aria-labelledby="home-tab"
-          tabindex="0">
+                    <div class="profile-divider"></div>
 
-          <div class="card-body portfolio-list">
-            <div class="row g-4">
-              @foreach ($Portofolio as $portofolio)
-                <div class="col-12 col-sm-6 col-lg-4">
-                  <div class="portfolio-card">
+                    <div class="profile-description">
 
-                    <img src="{{ $portofolio?->foto ? asset('storage/' . $portofolio->foto) : '' }}"
-                      alt="{{ $portofolio->judul }}" class="portfolio-image">
+                        <div>
+                            <i class="ri-scissors-line"></i>
+                            <span>Pelayanan potong rambut profesional.</span>
+                        </div>
 
-                    <div class="portfolio-info ">
-                      <h6 class="text-reservasi">{{ $portofolio->judul }}</h6>
-                      <p>{{ $portofolio->deskripsi }}</p>
+                        <div>
+                            <i class="ri-user-star-line"></i>
+                            <span>Memahami berbagai gaya rambut.</span>
+                        </div>
+
+                        <div>
+                            <i class="ri-award-line"></i>
+                            <span>Mengutamakan kepuasan pelanggan.</span>
+                        </div>
+
                     </div>
 
-                  </div>
                 </div>
-              @endforeach
+
             </div>
-          </div>
         </div>
 
-        {{-- CONTENT SERTIFIKAT --}}
-        <div class="tab-pane fade" id="profile-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+        <!-- FORM RESERVASI -->
+        <div class="col-12 col-lg-8">
 
-          <div class="card-body portfolio-list">
-            <div class="row g-4">
-              @foreach ($Sertifikat as $sertifikat)
-                <div class="col-12 col-sm-6 col-lg-4">
-                  <div class="portfolio-card certificate-card">
+            <div class="reservation-form-card">
 
-                    <img src="{{ $sertifikat?->foto ? asset('storage/' . $sertifikat->foto) : '' }}"
-                      alt="{{ $sertifikat->judul }}" class="certificate-image">
-
-                    <div class="portfolio-info">
-                      <h6 class="text-reservasi">{{ $sertifikat->judul }}</h6>
-                      <p>{{ $sertifikat->deskripsi }}</p>
+                <div class="reservation-form-header">
+                    <div>
+                        <span class="form-eyebrow">BOOKING INFORMATION</span>
+                        <h3>Detail Reservasi</h3>
+                        <p>Lengkapi informasi berikut untuk mengajukan reservasi.</p>
                     </div>
 
-                  </div>
+                    <div class="form-header-icon">
+                        <i class="ri-calendar-check-line"></i>
+                    </div>
                 </div>
-              @endforeach
-            </div>
-          </div>
 
+                <div class="reservation-form-body">
+
+                    <form action="{{ route('AjukanReservasi') }}" method="POST">
+                        @csrf
+
+                        <input type="hidden" name="id_pegawai"
+                            value="{{ $barberman->id_pegawai }}">
+
+                        <input type="hidden" name="user_id"
+                            value="{{ Auth::user()->user_id }}">
+
+                        <!-- NAMA PELANGGAN -->
+                        <div class="form-group-reservasi">
+                            <label for="namaPelanggan">
+                                Nama Pelanggan
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="ri-user-line"></i>
+
+                                <input
+                                    type="text"
+                                    id="namaPelanggan"
+                                    name="nama_pelanggan"
+                                    class="reservasi-input"
+                                    value="{{ Auth::user()->namaLengkap ?? '' }}"
+                                    placeholder="Nama lengkap"
+                                    readonly>
+                            </div>
+                        </div>
+
+                        <!-- PAKET LAYANAN -->
+                        <div class="form-group-reservasi">
+                            <label for="paketLayanan">
+                                Pilih Paket Layanan
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="ri-scissors-2-line"></i>
+
+                                <select
+                                    class="reservasi-input"
+                                    id="paketLayanan"
+                                    name="id_layanan"
+                                    required>
+
+                                    <option value="" selected disabled>
+                                        -- Pilih Paket Layanan --
+                                    </option>
+
+                                    @foreach ($layanan as $pilihan)
+                                        <option value="{{ $pilihan->id_layanan }}">
+                                            {{ $pilihan->nama_layanan }}
+                                        </option>
+                                    @endforeach
+
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- TANGGAL RESERVASI -->
+                        <div class="form-group-reservasi">
+                            <label for="tanggal_reservasi">
+                                Pilih Tanggal Reservasi
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="ri-calendar-line"></i>
+
+                                <input
+                                    type="date"
+                                    name="tanggal_reservasi"
+                                    id="tanggal_reservasi"
+                                    class="reservasi-input"
+                                    min="{{ date('Y-m-d') }}"
+                                    value="{{ date('Y-m-d') }}"
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- PILIH JAM -->
+                        <div class="schedule-section">
+
+                            <div class="schedule-heading">
+                                <div>
+                                    <h5>Pilih Jam Reservasi</h5>
+                                    <p>Silakan pilih salah satu waktu yang tersedia.</p>
+                                </div>
+
+                                <span class="schedule-live">
+                                    <span></span> Jadwal
+                                </span>
+                            </div>
+
+                            <!-- KETERANGAN -->
+                            <div class="schedule-legend">
+                                <span>
+                                    <i class="legend-available"></i>
+                                    Tersedia
+                                </span>
+
+                                <span>
+                                    <i class="legend-selected"></i>
+                                    Dipilih
+                                </span>
+
+                                <span>
+                                    <i class="legend-booked"></i>
+                                    Tidak tersedia
+                                </span>
+                            </div>
+
+                            <div class="row g-2">
+
+                                @foreach ($jadwal as $jam)
+
+                                    <div class="col-6 col-sm-4 col-xl-3 time-slot">
+
+                                        @if ($jam->id_jadwal)
+
+                                            <input
+                                                type="radio"
+                                                class="btn-check"
+                                                name="id_jadwal"
+                                                id="jadwal-{{ $loop->index }}"
+                                                value="{{ $jam->id_jadwal }}"
+                                                data-jadwal="{{ $jam->id_jadwal }}"
+                                                data-barber-available="1"
+                                                required>
+
+                                            <label
+                                                class="time-slot-label"
+                                                id="label-jadwal-{{ $loop->index }}"
+                                                for="jadwal-{{ $loop->index }}">
+
+                                                <i class="ri-time-line"></i>
+                                                {{ $jam->jam }}
+
+                                            </label>
+
+                                        @else
+
+                                            <input
+                                                type="radio"
+                                                class="btn-check"
+                                                name="id_jadwal"
+                                                id="jadwal-{{ $loop->index }}"
+                                                value=""
+                                                data-jadwal=""
+                                                data-barber-available="0"
+                                                disabled>
+
+                                            <label
+                                                class="time-slot-label unavailable"
+                                                id="label-jadwal-{{ $loop->index }}"
+                                                for="jadwal-{{ $loop->index }}">
+
+                                                <i class="ri-time-line"></i>
+                                                {{ $jam->jam }}
+
+                                            </label>
+
+                                        @endif
+
+                                    </div>
+
+                                @endforeach
+
+                            </div>
+
+                        </div>
+
+                        <!-- TOMBOL AKSI -->
+                        <div class="reservation-actions">
+
+                            <div id="btnBatal">
+                                <a href="{{ route('halamanPelanggan') }}"
+                                    class="btn-cancel-reservasi">
+                                    Batal
+                                </a>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="btn-submit-reservasi"
+                                id="btnReservasi">
+
+                                <i class="ri-check-line"></i>
+                                Ajukan Reservasi
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
 
         </div>
-      </div>
 
     </div>
-  </div>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    <!-- PORTOFOLIO DAN SERTIFIKAT -->
+    <section class="reservation-gallery">
 
-      const tanggalInput = document.getElementById('tanggal_reservasi');
-      const tanggalDiblokir = @json($tanggal_libur);
-      const btnReservasi = document.getElementById('btnReservasi');
-      const btnBatal = document.getElementById('btnBatal');
+        <div class="gallery-header">
+            <div>
+                <span class="form-eyebrow">BARBERMAN ACHIEVEMENT</span>
+                <h3>Portofolio & Sertifikat</h3>
+                <p>Lihat hasil karya dan pencapaian barberman kami.</p>
+            </div>
+        </div>
 
-      // JS UNTUK BLOK HARI LIBUR
-      tanggalInput.addEventListener('change', function() {
-        if (tanggalDiblokir.includes(this.value)) {
-          let tanggalLibur = this.value;
-          this.value = "";
-          btnReservasi.disabled = true;
-          btnReservasi.textContent = `Studio libur pada tanggal ${tanggalLibur}`;
-          btnReservasi.classList.remove('reserve-btn');
-          btnReservasi.classList.add('reserve-btn-danger');
-          btnBatal.classList.add('d-none');
+        <!-- NAVIGASI TAB -->
+        <ul class="nav nav-tabs reservation-tabs"
+            id="myTab"
+            role="tablist">
+
+            <li class="nav-item" role="presentation">
+
+                <button
+                    class="nav-link active"
+                    id="home-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#home-pane"
+                    type="button"
+                    role="tab"
+                    aria-controls="home-pane"
+                    aria-selected="true">
+
+                    <i class="ri-image-line"></i>
+                    Portofolio
+
+                </button>
+
+            </li>
+
+            <li class="nav-item" role="presentation">
+
+                <button
+                    class="nav-link"
+                    id="profile-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#profile-pane"
+                    type="button"
+                    role="tab"
+                    aria-controls="profile-pane"
+                    aria-selected="false">
+
+                    <i class="ri-award-line"></i>
+                    Sertifikat
+
+                </button>
+
+            </li>
+
+        </ul>
+
+        <!-- ISI TAB -->
+        <div class="tab-content reservation-tab-content"
+            id="myTabContent">
+
+            <!-- PORTOFOLIO -->
+            <div
+                class="tab-pane fade show active"
+                id="home-pane"
+                role="tabpanel"
+                aria-labelledby="home-tab"
+                tabindex="0">
+
+                <div class="row g-4">
+
+                    @forelse ($Portofolio as $portofolio)
+
+                        <div class="col-12 col-sm-6 col-lg-4">
+
+                            <div class="portfolio-card">
+
+                                <div class="portfolio-image-wrapper">
+
+                                    <img
+                                        src="{{ $portofolio?->foto
+                                            ? asset('storage/' . $portofolio->foto)
+                                            : '' }}"
+                                        alt="{{ $portofolio->judul }}"
+                                        class="portfolio-image">
+
+                                </div>
+
+                                <div class="portfolio-info">
+
+                                    <h5>{{ $portofolio->judul }}</h5>
+
+                                    <p>{{ $portofolio->deskripsi }}</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    @empty
+
+                        <div class="col-12">
+                            <div class="gallery-empty">
+                                <i class="ri-image-line"></i>
+                                <h5>Belum Ada Portofolio</h5>
+                                <p>Portofolio barberman belum tersedia.</p>
+                            </div>
+                        </div>
+
+                    @endforelse
+
+                </div>
+
+            </div>
+
+            <!-- SERTIFIKAT -->
+            <div
+                class="tab-pane fade"
+                id="profile-pane"
+                role="tabpanel"
+                aria-labelledby="profile-tab"
+                tabindex="0">
+
+                <div class="row g-4">
+
+                    @forelse ($Sertifikat as $sertifikat)
+
+                        <div class="col-12 col-sm-6 col-lg-4">
+
+                            <div class="portfolio-card certificate-card">
+
+                                <div class="portfolio-image-wrapper">
+
+                                    <img
+                                        src="{{ $sertifikat?->foto
+                                            ? asset('storage/' . $sertifikat->foto)
+                                            : '' }}"
+                                        alt="{{ $sertifikat->judul }}"
+                                        class="certificate-image">
+
+                                </div>
+
+                                <div class="portfolio-info">
+
+                                    <h5>{{ $sertifikat->judul }}</h5>
+
+                                    <p>{{ $sertifikat->deskripsi }}</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    @empty
+
+                        <div class="col-12">
+                            <div class="gallery-empty">
+                                <i class="ri-award-line"></i>
+                                <h5>Belum Ada Sertifikat</h5>
+                                <p>Sertifikat barberman belum tersedia.</p>
+                            </div>
+                        </div>
+
+                    @endforelse
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const tanggalInput = document.getElementById('tanggal_reservasi');
+    const tanggalDiblokir = @json($tanggal_libur);
+
+    const btnReservasi = document.getElementById('btnReservasi');
+    const btnBatal = document.getElementById('btnBatal');
+
+    // VALIDASI TANGGAL LIBUR
+
+    function cekTanggalLibur() {
+
+        if (tanggalDiblokir.includes(tanggalInput.value)) {
+
+            let tanggalLibur = tanggalInput.value;
+
+            tanggalInput.value = '';
+
+            btnReservasi.disabled = true;
+            btnReservasi.textContent = `Studio libur pada tanggal ${tanggalLibur}`;
+
+            btnReservasi.classList.remove('btn-submit-reservasi');
+            btnReservasi.classList.add('reserve-btn-danger');
+
+            btnBatal.classList.add('d-none');
+
         } else {
-          btnReservasi.disabled = false;
-          btnReservasi.textContent = "Ajukan Reservasi";
-          btnReservasi.classList.add('reserve-btn');
-          btnReservasi.classList.remove('reserve-btn-danger');
-          btnBatal.classList.remove('d-none');
-          btnBatal.classList.add('d-block');
+
+            btnReservasi.disabled = false;
+
+            btnReservasi.innerHTML =
+                '<i class="ri-check-line"></i> Ajukan Reservasi';
+
+            btnReservasi.classList.remove('reserve-btn-danger');
+            btnReservasi.classList.add('btn-submit-reservasi');
+
+            btnBatal.classList.remove('d-none');
+
         }
 
-      });
+    }
 
-      // JS UNTUK BLOK HARI LIBUR END
+    tanggalInput.addEventListener('change', cekTanggalLibur);
 
-      const urlCekJadwal = @json(route('reservasi.cekJadwal', [
-              'id' => $barberman->getKey(),
-          ]));
+    // URL CEK JADWAL BARBERMAN
 
-      function cekJadwal() {
+    const urlCekJadwal = @json(route('reservasi.cekJadwal', [
+        'id' => $barberman->getKey(),
+    ]));
+
+
+    // FUNGSI CEK JADWAL
+
+    function cekJadwal() {
 
         const tanggal = tanggalInput.value;
 
         if (!tanggal) return;
 
         fetch(urlCekJadwal + '?tanggal_reservasi=' + encodeURIComponent(tanggal))
-          .then(response => {
-            if (!response.ok) {
-              throw new Error('Gagal mengambil data jadwal');
-            }
 
-            return response.json();
-          })
-          .then(data => {
+            .then(response => {
 
-            const waktuTerpakai = data.map(Number);
+                if (!response.ok) {
+                    throw new Error('Gagal mengambil data jadwal');
+                }
 
-            document.querySelectorAll(
-              '[data-barber-available="1"]'
-            ).forEach(input => {
+                return response.json();
 
-              const idJadwal = Number(input.dataset.jadwal);
+            })
 
-              const label = document.getElementById(
-                'label-' + input.id
-              );
+            .then(data => {
 
-              const sudahDipesan = waktuTerpakai.includes(idJadwal);
+                const waktuTerpakai = data.map(Number);
 
-              if (sudahDipesan) {
+                document.querySelectorAll(
+                    '[data-barber-available="1"]'
+                ).forEach(input => {
 
-                input.disabled = true;
-                input.checked = false;
+                    const idJadwal = Number(input.dataset.jadwal);
 
-                label.classList.remove('btn-outline-primary');
-                label.classList.add('btn-outline-danger');
+                    const label = document.getElementById(
+                        'label-' + input.id
+                    );
 
-              } else {
+                    const sudahDipesan = waktuTerpakai.includes(idJadwal);
 
-                input.disabled = false;
+                    if (sudahDipesan) {
 
-                label.classList.remove('btn-outline-danger');
-                label.classList.add('btn-outline-primary');
+                        input.disabled = true;
+                        input.checked = false;
 
-              }
+                        label.classList.add('unavailable');
 
+                    } else {
+
+                        input.disabled = false;
+
+                        label.classList.remove('unavailable');
+
+                    }
+
+                });
+
+            })
+
+            .catch(error => {
+                console.error('Gagal memeriksa jadwal:', error);
             });
 
-          })
-          .catch(error => {
-            console.error('Gagal memeriksa jadwal:', error);
-          });
-      }
+    }
 
-      // Ketika pengguna memilih tanggal berbeda
-      tanggalInput.addEventListener('change', cekJadwal);
 
-      // Ketika halaman pertama kali dibuka
-      cekJadwal();
+    // KETIKA TANGGAL BERUBAH
 
-    });
-  </script>
+    tanggalInput.addEventListener('change', cekJadwal);
+
+
+    // KETIKA HALAMAN PERTAMA DIBUKA
+
+    cekTanggalLibur();
+
+    if (!tanggalDiblokir.includes(tanggalInput.value)) {
+        cekJadwal();
+    }
+
+});
+
+</script>
+
 @endsection

@@ -1,10 +1,10 @@
 @isset($pageConfigs)
   {!! Helper::updatePageConfig($pageConfigs) !!}
 @endisset
+
 @extends('layouts/commonMaster')
 
 @php
-  /* Display elements */
   $contentNavbar = $contentNavbar ?? true;
   $containerNav = $containerNav ?? 'container-xxl';
   $isNavbar = $isNavbar ?? true;
@@ -13,47 +13,42 @@
   $isFooter = $isFooter ?? true;
   $customizerHidden = $customizerHidden ?? '';
 
-  /* HTML Classes */
   $navbarDetached = 'navbar-detached';
   $menuFixed = isset($configData['menuFixed']) ? $configData['menuFixed'] : '';
+
   if (isset($navbarType)) {
       $configData['navbarType'] = $navbarType;
   }
+
   $navbarType = isset($configData['navbarType']) ? $configData['navbarType'] : '';
   $footerFixed = isset($configData['footerFixed']) ? $configData['footerFixed'] : '';
   $menuCollapsed = isset($configData['menuCollapsed']) ? $configData['menuCollapsed'] : '';
 
-  /* Content classes */
-  $container = 'container-lg';
-
+  $container = 'container-xxl';
 @endphp
 
 @section('layoutContent')
   <div class="layout-wrapper layout-content-navbar {{ $isMenu ? '' : 'layout-without-menu' }}">
+
     <div class="layout-container">
 
+      {{-- SIDEBAR --}}
       @if ($isMenu)
         @include('layouts/sections/menu/verticalMenu')
       @endif
 
-
-      <!-- Layout page -->
+      {{-- LAYOUT PAGE --}}
       <div class="layout-page">
 
-        {{-- Below commented code read by artisan command while installing jetstream. !! Do not remove if you want to use jetstream. --}}
-        {{-- <x-banner /> --}}
-
-        <!-- BEGIN: Navbar-->
+        {{-- NAVBAR --}}
         @if ($isNavbar)
           @include('layouts/admin-layout/navbar')
         @endif
-        <!-- END: Navbar-->
 
-
-        <!-- Content wrapper -->
+        {{-- CONTENT WRAPPER --}}
         <div class="content-wrapper">
 
-          <!-- Content -->
+          {{-- MAIN CONTENT --}}
           @if ($isFlex)
             <div class="{{ $container }} d-flex align-items-stretch flex-grow-1 p-0">
             @else
@@ -63,27 +58,30 @@
           @yield('content')
 
         </div>
-        <!-- / Content -->
+        {{-- END MAIN CONTENT --}}
 
-        <!-- Footer -->
+        {{-- FOOTER --}}
         @if ($isFooter)
           @include('layouts/sections/footer/footer')
         @endif
-        <!-- / Footer -->
+
         <div class="content-backdrop fade"></div>
+
       </div>
-      <!--/ Content wrapper -->
+      {{-- END CONTENT WRAPPER --}}
+
     </div>
-    <!-- / Layout page -->
+    {{-- END LAYOUT PAGE --}}
+
   </div>
+  {{-- END LAYOUT CONTAINER --}}
 
   @if ($isMenu)
-    <!-- Overlay -->
     <div class="layout-overlay layout-menu-toggle"></div>
   @endif
-  <!-- Drag Target Area To SlideIn Menu On Small Screens -->
+
   <div class="drag-target"></div>
+
   </div>
-  <!-- / Layout wrapper -->
-  </div>
+  {{-- END LAYOUT WRAPPER --}}
 @endsection

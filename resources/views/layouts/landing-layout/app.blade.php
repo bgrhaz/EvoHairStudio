@@ -13,7 +13,7 @@
   $isFlex = $isFlex ?? false;
   $isFooter = $isFooter ?? true;
   $customizerHidden = $customizerHidden ?? '';
-  $container = 'container-lg';
+  $container = 'container-fluid';
 
 @endphp
 
@@ -42,14 +42,12 @@
           @if ($isFlex)
             <div class="{{ $container }} d-flex align-items-stretch flex-grow-1 p-0">
             @else
-              <div class="{{ $container }} flex-grow-1 container-p-y">
+              <div class="{{ $container }} flex-grow-1 p-0">
           @endif
 
           <!-- Content -->
-          <div class="customer-fullpage">
-
+          <div class="container-fluid p-0">
             @yield('content')
-
           </div>
           <!-- / Content -->
 
