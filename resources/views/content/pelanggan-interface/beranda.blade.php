@@ -13,9 +13,9 @@
 
         <div class="hero-left">
 
-          <span class="hero-tag">
+          {{-- <span class="hero-tag">
             ✦ GOOD HAIR, GOOD MOOD
-          </span>
+          </span> --}}
 
           <h1>
             TRUST YOUR<br>
@@ -277,7 +277,7 @@
             FIND OUR LOCATION
           </span>
 
-          <h2>
+          <h2 class="text-dark">
             Visit Our <span>Studio.</span>
           </h2>
 

@@ -18,6 +18,7 @@ use App\Models\TanggalLibur;
 use App\Models\Pesan;
 use Illuminate\Support\Facades\Auth;
 
+
 class reservasiController extends Controller
 {
 
@@ -59,6 +60,8 @@ class reservasiController extends Controller
 
     return response()->json($waktuTerpakai);
   }
+
+  public function cekJam(Request $request, $id) {}
 
   /**
    * Show the form for creating a new resource.

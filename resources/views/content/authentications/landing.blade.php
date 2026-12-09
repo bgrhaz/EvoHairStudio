@@ -13,9 +13,9 @@
 
         <div class="hero-left">
 
-          <span class="hero-tag">
+          {{-- <span class="hero-tag">
             ✦ PREMIUM BARBERSHOP EXPERIENCE
-          </span>
+          </span> --}}
 
           <h1>
             YOUR STYLE.<br>
@@ -41,17 +41,17 @@
           <div class="hero-stats">
 
             <div>
-              <h3>5.0<span>★</span></h3>
+              <h3 class="text-dark">5.0<span>★</span></h3>
               <p>Customer Rating</p>
             </div>
 
             <div>
-              <h3>500+</h3>
+              <h3 class="text-dark">500+</h3>
               <p>Happy Customers</p>
             </div>
 
             <div>
-              <h3>PRO</h3>
+              <h3 class="text-dark">PRO</h3>
               <p>Professional Barber</p>
             </div>
 

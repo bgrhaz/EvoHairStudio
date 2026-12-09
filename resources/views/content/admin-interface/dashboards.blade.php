@@ -145,10 +145,100 @@
 
       const tanggalInput = document.getElementById('tanggal_reservasi');
       const barbermanDipilih = document.getElementById('barbermanDipilih');
+      const btnReservasi = document.getElementById('btnReservasi');
+
+      const tanggalDiblokir = @json($tanggal_libur);
 
       const urlTemplate = @json(route('admin.cekJadwal', [
               'id' => '__ID__',
           ]));
+
+      // Menyimpan data jadwal barberman
+      let dataJadwal = new Map();
+
+
+      // ==========================================
+      // FUNGSI CEK WAKTU REAL-TIME
+      // ==========================================
+
+      function perbaruiStatusJadwal() {
+
+        const tanggal = tanggalInput.value;
+
+        if (!tanggal) return;
+
+        const sekarang = new Date();
+
+        document.querySelectorAll('.slot-jadwal').forEach(input => {
+
+          const label = document.getElementById('label-' + input.id);
+
+          const idJam = Number(input.dataset.jam);
+          const waktu = input.dataset.waktu;
+
+          const jadwal = dataJadwal.get(idJam);
+
+          // Barberman tidak memiliki jadwal tersebut
+          if (!jadwal) {
+
+            input.disabled = true;
+            input.checked = false;
+            input.value = '';
+
+            label.classList.remove(
+              'btn-outline-primary',
+              'btn-outline-danger'
+            );
+
+            label.classList.add('btn-outline-secondary');
+
+            return;
+          }
+
+          // Mengisi ID jadwal agar terkirim saat form disubmit
+          input.value = jadwal.id_jadwal;
+
+          // Membandingkan tanggal dan jam dengan waktu sekarang
+          const waktuSlot = new Date(`${tanggal}T${waktu}`);
+          const sudahLewat = waktuSlot <= sekarang;
+
+          // Memeriksa apakah jam sudah dipesan
+          const sudahDipesan =
+            jadwal.terpakai == true ||
+            jadwal.terpakai == 1 ||
+            jadwal.terpakai === '1';
+
+          // Jika salah satu kondisi terpenuhi
+          const tidakTersedia = sudahLewat || sudahDipesan;
+
+          input.disabled = tidakTersedia;
+
+          if (tidakTersedia) {
+
+            input.checked = false;
+
+            label.classList.remove('btn-outline-primary');
+            label.classList.add('btn-outline-danger');
+
+          } else {
+
+            label.classList.remove(
+              'btn-outline-danger',
+              'btn-outline-secondary'
+            );
+
+            label.classList.add('btn-outline-primary');
+
+          }
+
+        });
+
+      }
+
+
+      // ==========================================
+      // FUNGSI MENGAMBIL JADWAL DARI DATABASE
+      // ==========================================
 
       async function cekJadwal() {
 
@@ -176,107 +266,85 @@
 
           console.log('Data jadwal:', data);
 
-          // Cocokkan berdasarkan id_jam
-          const jadwalBarberman = new Map(
+          // Menyimpan jadwal berdasarkan id_jam
+          dataJadwal = new Map(
             data.map(item => [Number(item.id_jam), item])
           );
 
-          document.querySelectorAll('.slot-jadwal').forEach(input => {
-
-            const idJam = Number(input.dataset.jam);
-
-            const label = document.getElementById(
-              'label-' + input.id
-            );
-
-            const jadwal = jadwalBarberman.get(idJam);
-
-            // Jika barberman tidak memiliki jadwal tersebut
-            if (!jadwal) {
-
-              input.disabled = true;
-              input.checked = false;
-
-              label.classList.remove(
-                'btn-outline-primary',
-                'btn-outline-danger'
-              );
-
-              label.classList.add('btn-outline-secondary');
-
-              return;
-            }
-
-            // Masukkan id_jadwal ke value radio button
-            input.value = jadwal.id_jadwal;
-
-            const sudahDipesan = jadwal.terpakai;
-
-            input.disabled = sudahDipesan;
-
-            if (sudahDipesan) {
-
-              input.checked = false;
-
-              label.classList.remove('btn-outline-primary');
-              label.classList.add('btn-outline-danger');
-
-            } else {
-
-              label.classList.remove(
-                'btn-outline-danger',
-                'btn-outline-secondary'
-              );
-
-              label.classList.add('btn-outline-primary');
-
-            }
-
-          });
+          // Periksa kembali semua slot
+          perbaruiStatusJadwal();
 
         } catch (error) {
 
           console.error('Gagal mengecek jadwal:', error);
 
         }
+
       }
 
-      // Saat halaman pertama dibuka
+      // console.log('DATA JADWAL:', data);
+
+
+      // ==========================================
+      // VALIDASI TANGGAL LIBUR
+      // ==========================================
+
+      function cekTanggalLibur() {
+
+        if (tanggalDiblokir.includes(tanggalInput.value)) {
+
+          const tanggalLibur = tanggalInput.value;
+
+          btnReservasi.disabled = true;
+          btnReservasi.classList.remove('btn-primary');
+          btnReservasi.classList.add('btn-danger');
+
+          btnReservasi.textContent = `Studio Libur pada ${tanggalLibur}`;
+
+        } else {
+
+          btnReservasi.disabled = false;
+
+          btnReservasi.classList.remove('btn-danger');
+          btnReservasi.classList.add('btn-primary');
+
+          btnReservasi.textContent = 'Ajukan Reservasi';
+
+        }
+
+      }
+
+
+      // ==========================================
+      // EVENT LISTENER
+      // ==========================================
+
+      // Saat halaman dibuka
+      cekTanggalLibur();
       cekJadwal();
+
+      // Saat tanggal berubah
+      tanggalInput.addEventListener('change', function() {
+
+        cekTanggalLibur();
+        cekJadwal();
+
+      });
 
       // Saat barberman diganti
       barbermanDipilih.addEventListener('change', cekJadwal);
 
-      // Saat tanggal diganti
-      tanggalInput.addEventListener('change', cekJadwal);
-
       // Saat modal dibuka
       document.getElementById('modalInputWalkIn')
-        .addEventListener('shown.bs.modal', cekJadwal);
+        .addEventListener('shown.bs.modal', function() {
 
+          cekTanggalLibur();
+          cekJadwal();
 
-      //Blokir input reservasi hari libur - Start
-      const tanggalDiblokir = @json($tanggal_libur);
-      const btnReservasi = document.getElementById('btnReservasi');
+        });
 
-      tanggalInput.addEventListener('change', function() {
-        if (tanggalDiblokir.includes(this.value)) {
-          let tanggalLibur = this.value;
-          btnReservasi.classList.remove('btn-primary');
-          btnReservasi.classList.add('btn-danger');
-          btnReservasi.disabled = true;
-          btnReservasi.textContent = `Studio Libur pada ${tanggalLibur}`;
-        } else {
-          btnReservasi.disabled = false;
-          btnReservasi.classList.add('btn-primary');
-          btnReservasi.classList.remove('btn-danger');
-          btnReservasi.textContent = 'Ajukan Reservasi';
-        }
-
-
-      })
-
-      //Blokir input reservasi hari libur - End
+      // Periksa waktu setiap 30 detik
+      setInterval(perbaruiStatusJadwal, 30000);
 
     });
   </script>
@@ -620,14 +688,17 @@
                 <div class="row g-2">
                   @foreach ($jadwal as $jam)
                     <div class="col-4 col-sm-3">
+
                       <input type="radio" class="btn-check slot-jadwal" name="id_jadwal"
-                        id="jadwal-{{ $loop->index }}" value="" data-jam="{{ $jam->id_jam }}" required>
+                        id="jadwal-{{ $loop->index }}" value="" data-jam="{{ $jam->id_jam }}"
+                        data-waktu="{{ $jam->jam }}" required>
 
                       <label class="btn btn-outline-primary w-100" id="label-jadwal-{{ $loop->index }}"
                         for="jadwal-{{ $loop->index }}">
-                        {{ $jam->jam }}
-                      </label>
 
+                        {{ $jam->jam }}
+
+                      </label>
 
                     </div>
                   @endforeach

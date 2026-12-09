@@ -19,6 +19,7 @@ use App\Models\Admin;
 use Illuminate\Support\Facades\Redirect;
 use App\Models\Pesan;
 use App\Models\TanggalLibur;
+use Illuminate\Support\Facades\Log;
 
 class Analytics extends Controller
 {
@@ -192,6 +193,7 @@ class Analytics extends Controller
 
   public function store(Request $request)
   {
+    Log::info('STORE WALK-IN TERPANGGIL', $request->all());
 
     $data['id_pegawai'] = $request->id_pegawai; //ada
     // $data['user_id'] = $request->user_id; // TIDAK ADA
@@ -213,7 +215,9 @@ class Analytics extends Controller
     $total_bayar = $layanan->harga;
 
     // Mengambil jam_mulai dari table master_jam
-    $jadwal_barberman = jadwal_barberman::where('id_jadwal', $id_jadwal)->firstOrFail();
+    $jadwal_barberman = jadwal_barberman::where('id_jadwal', $id_jadwal)
+      ->where('id_pegawai', $data['id_pegawai'])
+      ->firstOrFail();
     $id_jam = $jadwal_barberman->id_jam;
 
     $master_jam = master_jam::where('id_jam', $id_jam)->firstOrFail();
