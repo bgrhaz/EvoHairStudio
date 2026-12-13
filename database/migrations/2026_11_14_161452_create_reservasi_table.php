@@ -17,11 +17,13 @@ return new class extends Migration
       $table->bigInteger('id_pelanggan');
       $table->bigInteger('id_pegawai');
       $table->bigInteger('id_layanan');
+      $table->bigInteger('id_jadwal');
       $table->date('tanggal_reservasi');
       $table->time('jam_mulai');
       $table->time('jam_selesai');
       $table->decimal('total_bayar');
       $table->enum('status_reservasi', ['selesai', 'belum selesai']);
+      $table->string('jalur_reservasi', 10);
       $table->timestamps();
     });
   }
