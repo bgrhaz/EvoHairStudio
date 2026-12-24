@@ -68,7 +68,6 @@
                   </label>
                 </div>
               </div>
-              <input type="hidden" name="role" value="user">
               <button class="btn btn-primary d-grid w-100 mb-5">Daftar Akun</button>
             </form>
 

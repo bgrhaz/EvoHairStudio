@@ -19,15 +19,15 @@ class RegisterBasic extends Controller
   {
 
     $request->validate([
-        'email'    => 'required|email|unique:user,email', // Format: unique:nama_tabel,nama_kolom
+      'email'    => 'required|email|unique:user,email', // Format: unique:nama_tabel,nama_kolom
     ], [
-        // 2. Custom pesan error dalam bahasa Indonesia (opsional)
-        'email.unique'   => 'Email ini sudah digunakan, silakan gunakan email lain.',
-        'email.required' => 'Email wajib diisi.',
-        'email.email'    => 'Format email tidak valid.',
+      // 2. Custom pesan error dalam bahasa Indonesia (opsional)
+      'email.unique'   => 'Email ini sudah digunakan, silakan gunakan email lain.',
+      'email.required' => 'Email wajib diisi.',
+      'email.email'    => 'Format email tidak valid.',
     ]);
 
-    $data['role'] = $request->role;
+    $data['role'] = 'user';
     $data['namaLengkap'] = $request->namaLengkap;
     $data['username'] = $request->username;
     $data['email'] = $request->email;
