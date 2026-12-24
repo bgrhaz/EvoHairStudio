@@ -42,6 +42,8 @@ export default defineConfig({
         'resources/css/app.css',
         'resources/assets/css/demo.css',
         'resources/js/app.js',
+        'resources/css/landing.css',
+        'resources/js/landing.js',
         ...pageJsFiles,
         ...vendorJsFiles,
         ...LibsJsFiles,

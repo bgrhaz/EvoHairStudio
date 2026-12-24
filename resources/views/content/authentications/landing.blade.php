@@ -3,324 +3,140 @@
 @section('title', 'DIMENSI EVO HAIR STUDIO')
 
 @section('content')
+  @php
+    $img = fn($file) => asset('assets/landing/' . $file);
+    $maps =
+        'https://www.google.com/maps/search/?api=1&query=' .
+        urlencode('Dimensi Evo Hair Studio, Jl. Pembangunan, Limbungan Baru, Rumbai, Pekanbaru');
+  @endphp
 
-  <div class="user-home">
+  <header class="lp-header">
+    <a href="#home"><img class="lp-logo" src="{{ $img('logo-black.png') }}" alt="Dimensi Evo Hair Studio"></a>
+    <div class="lp-header__actions">
+      <a class="lp-link" href="{{ route('auth-register-basic') }}">Daftar</a>
+      <a class="lp-btn lp-btn--black" href="{{ route('login') }}">Login <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-    {{-- HERO SECTION --}}
-    <section class="hero-section" id="home">
+  <main>
+    <section class="lp-hero" id="home">
+      <img class="lp-deco lp-deco--scissor" src="{{ $img('scissor.png') }}" alt="">
+      <img class="lp-deco lp-deco--emoji" src="{{ $img('emoji.png') }}" alt="">
+      <span class="lp-sticker lp-sticker--orange" aria-hidden="true">Precision</span>
+      <span class="lp-sticker lp-sticker--purple" aria-hidden="true">Fresh Look</span>
 
-      <div class="hero-content">
-
-        <div class="hero-left">
-
-          {{-- <span class="hero-tag">
-            ✦ PREMIUM BARBERSHOP EXPERIENCE
-          </span> --}}
-
-          <h1>
-            YOUR STYLE.<br>
-            YOUR <span>DIMENSI.</span>
-          </h1>
-
-          <p class="hero-description">
-            Lebih dari sekadar potong rambut.
-            Temukan gaya terbaikmu bersama barberman
-            profesional dari DIMENSI EVO HAIR STUDIO.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#barberman" class="btn-black">
-              Reservasi Sekarang <span>↗</span>
-            </a>
-
-            <a href="#tentang" class="btn-outline">
-              Tentang Kami
-            </a>
-          </div>
-
-          <div class="hero-stats">
-
-            <div>
-              <h3 class="text-dark">5.0<span>★</span></h3>
-              <p>Customer Rating</p>
-            </div>
-
-            <div>
-              <h3 class="text-dark">500+</h3>
-              <p>Happy Customers</p>
-            </div>
-
-            <div>
-              <h3 class="text-dark">PRO</h3>
-              <p>Professional Barber</p>
-            </div>
-
-          </div>
-
-        </div>
-
-        <div class="hero-right">
-
-          <div class="hero-image-wrapper">
-
-            <img src="{{ asset('assets/json/img/barbershop.png') }}" alt="DIMENSI EVO Hair Studio" class="hero-image">
-
-            <div class="hero-image-label">
-              <span>EST. DIMENSI EVO</span>
-              <strong>Look Good. Feel Confident.</strong>
-            </div>
-
-          </div>
-
-          <div class="hero-decoration">
-            D
-          </div>
-
-        </div>
-
+      <span class="lp-badge">Gak Perlu Ragu Kalau Pilih Tempat Cukur</span>
+      <h1 class="lp-display">Trust your<br>haircut on Dimensi</h1>
+      <p class="lp-lead">Your style, our passion. Experience professional haircuts and personalized grooming that bring
+        out the best version of you.</p>
+      <div class="lp-actions">
+        <a class="lp-btn lp-btn--black" href="{{ route('login') }}">Book Now</a>
+        <a class="lp-btn lp-btn--outline" href="#tentang">Profile</a>
       </div>
 
-      <div class="hero-bottom">
-        <span>SCROLL TO EXPLORE</span>
-        <span>↓</span>
-      </div>
-
-    </section>
-
-
-    {{-- ABOUT SECTION --}}
-    <section class="about-section" id="tentang">
-
-      <div class="about-visual">
-
-        <div class="about-image-main">
-          <img src="{{ asset('assets/json/img/barbershop.png') }}" alt="Interior DIMENSI EVO">
-        </div>
-
-        <div class="about-experience">
-          <span>THE ART OF</span>
-          <strong>GROOMING.</strong>
-        </div>
-
-      </div>
-
-      <div class="about-text">
-
-        <span class="section-label">
-          ABOUT DIMENSI EVO
-        </span>
-
-        <h2>
-          Cerita di Balik <span>Gaya.</span>
-        </h2>
-
-        <p>
-          Kami percaya bahwa setiap orang memiliki karakter,
-          gaya, dan keunikan tersendiri yang layak untuk ditampilkan.
-        </p>
-
-        <p>
-          Di DIMENSI EVO HAIR STUDIO, kami hadir untuk membantu
-          setiap pelanggan menemukan penampilan terbaik melalui
-          potongan rambut berkualitas, pelayanan profesional,
-          serta perhatian terhadap setiap detail.
-        </p>
-
-        <p>
-          Bagi kami, mencukur rambut bukan sekadar mengubah
-          penampilan, tetapi juga tentang membangun rasa percaya
-          diri dan memberikan pengalaman terbaik.
-        </p>
-
-        <div class="about-information">
-
-          <div>
-            <span>LOCATION</span>
-            <strong>Rumbai, Pekanbaru</strong>
-          </div>
-
-          <div>
-            <span>OPENING HOURS</span>
-            <strong>09.00 - 22.00 WIB</strong>
-          </div>
-
-        </div>
-
-        <a href="#barberman" class="about-link">
-          Temukan Barberman <span>↗</span>
-        </a>
-
-      </div>
-
-    </section>
-
-
-    {{-- BARBERMAN SECTION --}}
-    <section class="barber-section" id="barberman">
-
-      <div class="barber-heading">
-
+      <dl class="lp-stats">
         <div>
-          <span class="section-label">
-            OUR PROFESSIONAL TEAM
-          </span>
-
-          <h2>
-            Meet Your <span>Barberman.</span>
-          </h2>
-
-          <p>
-            Temukan barberman pilihanmu dan dapatkan
-            pengalaman potong rambut terbaik.
-          </p>
+          <dt>5.0</dt>
+          <dd>Rating</dd>
         </div>
-
-        <div class="search-box">
-          <span>⌕</span>
-          <input type="text" id="searchBarberman" placeholder="Cari nama barberman...">
-        </div>
-
-      </div>
-
-
-      <div class="row g-4 justify-content-start barber-list">
-
-
-        @foreach ($pegawai as $barberman)
-          <div class="col-12 col-sm-6 col-lg-4 col-xl-3 card-barberman"
-            data-nama="{{ strtolower($barberman->nama_pegawai) }}">
-
-            <div class="barber-card">
-
-              {{-- FOTO BARBERMAN --}}
-              <div class="barber-image-wrapper">
-
-                <img
-                  src="{{ $barberman->foto
-                      ? asset('storage/' . $barberman->foto)
-                      : 'https://i.pinimg.com/originals/75/4d/35/754d3502a5b2bd7007e4eef9fc8fac25.jpg' }}"
-                  alt="Foto {{ $barberman->nama_pegawai }}" class="barber-photo">
-
-                <span class="status-badge">
-                  <span></span>
-                  Aktif
-                </span>
-
-              </div>
-
-              {{-- INFORMASI BARBERMAN --}}
-              <div class="barber-info">
-
-                <span class="barber-role">PROFESSIONAL BARBER</span>
-
-                <h4>{{ $barberman->nama_pegawai }}</h4>
-
-                <p class="barber-description">
-                  Profesional dalam memberikan pelayanan
-                  potong rambut terbaik.
-                </p>
-
-                <a href="{{ route('login') }}" class="reserve-btn">
-                  <span>Ajukan Reservasi</span>
-                  <i class="ri-arrow-right-up-line"></i>
-                </a>
-
-              </div>
-
-            </div>
-
-          </div>
-        @endforeach
-
-
-      </div>
-
-      <p id="noBarberman" class="no-result" style="display:none">
-        Barberman tidak ditemukan.
-      </p>
-
-    </section>
-
-
-    {{-- CALL TO ACTION --}}
-    <section class="cta-section">
-
-      <span class="section-label">
-        YOUR NEXT LOOK STARTS HERE
-      </span>
-
-      <h2>
-        READY FOR A<br>
-        <span>FRESH LOOK?</span>
-      </h2>
-
-      <p>
-        Penampilan terbaikmu dimulai dari satu langkah kecil.
-        Pilih barberman favoritmu dan jadwalkan kunjunganmu sekarang.
-      </p>
-
-      <a href="#barberman" class="btn-white">
-        Book Your Appointment ↗
-      </a>
-
-    </section>
-
-
-    {{-- FOOTER --}}
-    <footer class="landing-footer" id="kontak">
-
-      <div class="footer-top">
-
         <div>
-          <h3>DIMENSI EVO</h3>
-          <p>Look Good. Feel Confident.</p>
+          <dt>500+</dt>
+          <dd>Customers</dd>
         </div>
-
-        <div class="footer-description">
-          Premium haircut experience.<br>
-          Made for your own dimension.
+        <div>
+          <dt>Expert</dt>
+          <dd>Barber</dd>
         </div>
+      </dl>
+    </section>
 
+    <section class="lp-why" id="tentang">
+      <img class="lp-why__photo" src="{{ $img('why.png') }}" alt="Barberman sedang memotong rambut pelanggan">
+      <div>
+        <h2 class="lp-title">Harus Memilih Dimensi?</h2>
+        <span class="lp-sticker lp-sticker--green">Kenapa ?</span>
+        <p>Kami percaya setiap orang punya gaya tersendiri. Di Dimensi Hair Studio, kami menghadirkan potongan rambut
+          berkualitas, pelayanan profesional, dan pengalaman cukur yang nyaman untuk membuat penampilanmu semakin percaya
+          diri.</p>
+      </div>
+    </section>
+
+    <section class="lp-team lp-dark" id="barberman">
+      <img class="lp-ribbon lp-ribbon--team" src="{{ $img('ribbon-team.svg') }}" alt="">
+      <h2 class="lp-subtitle">Meet Our<br>Barberman</h2>
+      <input class="lp-search" type="search" id="searchBarberman" placeholder="Cari nama barberman..."
+        aria-label="Cari nama barberman">
+
+      <div class="lp-carousel">
+        <button type="button" class="lp-arrow" data-dir="-1" aria-label="Barberman sebelumnya">‹</button>
+        <div class="lp-track" id="barberTrack">
+          @foreach ($pegawai as $barberman)
+            <x-landing.barber-card :barber="$barberman" :href="route('login')" />
+          @endforeach
+        </div>
+        <button type="button" class="lp-arrow" data-dir="1" aria-label="Barberman berikutnya">›</button>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 DIMENSI EVO HAIR STUDIO</span>
-        <span>RUMBAI, PEKANBARU</span>
+      <div class="lp-dots" id="barberDots"></div>
+      <p id="noBarberman" class="lp-empty" @if ($pegawai->isNotEmpty()) hidden @endif>Barberman tidak ditemukan.</p>
+    </section>
+
+    <section class="lp-location lp-dark" id="lokasi">
+      <img class="lp-ribbon lp-ribbon--location" src="{{ $img('ribbon-location.svg') }}" alt="">
+      <div class="lp-location__top">
+        <div>
+          <span class="lp-badge">FIND OUR LOCATION</span>
+          <h2 class="lp-title">Visit Our Studio.</h2>
+          <p>Kami siap memberikan pengalaman potong rambut terbaik. Kunjungi DIMENSI EVO HAIR STUDIO dan temukan gaya
+            terbaikmu bersama kami.</p>
+        </div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.62733097651!2d101.43485737549612!3d0.5606184636031888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d5ad1c13466c91%3A0x23e734df1ad85f0!2sDimensi.evo%20Hair%20Studio!5e0!3m2!1sen!2sid!4v1798091386977!5m2!1sen!2sid"
+          width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
+      <div class="lp-info">
+        <div>
+          <h3>ALAMAT STUDIO</h3>
+          <p>Jl. Pembangunan, Limbungan Baru, Rumbai, Kota Pekanbaru, Riau 28266</p>
+        </div>
+        <div>
+          <h3>JAM OPERASIONAL</h3>
+          <p>Setiap Hari · 09.00 - 22.00 WIB</p>
+        </div>
+      </div>
+    </section>
 
-    </footer>
+    <section class="lp-cta lp-dark">
+      <img class="lp-ribbon lp-ribbon--cta" src="{{ $img('ribbon-cta.svg') }}" alt="">
+      <span class="lp-badge">YOUR NEXT LOOK STARTS HERE</span>
+      <h2 class="lp-display">Ready for a<br><span>Fresh Look ?</span></h2>
+      <p class="lp-lead">Penampilan terbaikmu dimulai dari satu langkah kecil. Pilih barberman favoritmu dan jadwalkan
+        kunjunganmu sekarang.</p>
+      <a class="lp-btn lp-btn--green" href="{{ route('login') }}">Book now</a>
+    </section>
+  </main>
 
-  </div>
+  <footer class="lp-footer lp-dark" id="kontak">
+    <div>
+      <img class="lp-logo" src="{{ $img('logo-white.png') }}" alt="Dimensi Evo Hair Studio">
+      <p>Professional Barbershop Experience<br>Look good. Feel confident.</p>
+      <p>© {{ date('Y') }}. All Rights Reserved.</p>
+    </div>
+    <address>
+      <strong>Contact Us</strong>
+      <a href="{{ $maps }}" target="_blank" rel="noopener">Jl. Pembangunan, Limbungan Baru, Rumbai, Kota
+        Pekanbaru, Riau 28266</a>
+      <a href="https://wa.me/6285374338260" target="_blank" rel="noopener">WhatsApp: +62 853-7433-8260</a>
+      <a href="https://instagram.com/dimensi.evohairstudio" target="_blank" rel="noopener">Instagram:
+        dimensi.evohairstudio</a>
+    </address>
+  </footer>
 
-
-  {{-- SEARCH BARBERMAN --}}
-  <script>
-    const search = document.getElementById('searchBarberman');
-    const cards = document.querySelectorAll('.card-barberman');
-    const noResult = document.getElementById('noBarberman');
-
-    search.addEventListener('input', function() {
-
-      const keyword = this.value.toLowerCase().trim();
-      let jumlahDitemukan = 0;
-
-      cards.forEach(card => {
-
-        const nama = card.dataset.nama;
-
-        if (nama.includes(keyword)) {
-          card.style.display = '';
-          jumlahDitemukan++;
-        } else {
-          card.style.display = 'none';
-        }
-
-      });
-
-      noResult.style.display =
-        jumlahDitemukan === 0 ? 'block' : 'none';
-
-    });
-  </script>
-
+  <nav class="lp-nav" aria-label="Navigasi halaman">
+    <a href="#home">Home</a>
+    <a href="#tentang">Profile</a>
+    <a href="#barberman">Barberman</a>
+    <a href="#lokasi">Alamat</a>
+  </nav>
 @endsection

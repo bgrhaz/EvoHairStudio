@@ -1,79 +1,21 @@
-@isset($pageConfigs)
-  {!! Helper::updatePageConfig($pageConfigs) !!}
-@endisset
+{{-- Layout khusus landing page: sengaja tidak memuat app.css / Materio agar gayanya tidak saling menimpa. --}}
+<!DOCTYPE html>
+<html lang="id">
 
-@extends('layouts/commonMaster')
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>@yield('title', 'DIMENSI EVO HAIR STUDIO')</title>
+  <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+  @vite(['resources/css/landing.css', 'resources/js/landing.js'])
+</head>
 
-@php
-  /* Display elements */
-  $contentNavbar = $contentNavbar ?? true;
-  $containerNav = $containerNav ?? 'container-fluid';
-  $isNavbar = $isNavbar ?? true;
-  $isMenu = $isMenu ?? false;
-  $isFlex = $isFlex ?? false;
-  $isFooter = $isFooter ?? true;
-  $customizerHidden = $customizerHidden ?? '';
-  $container = 'container-fluid';
+<body class="lp">
+  @yield('content')
+</body>
 
-@endphp
-
-@section('layoutContent')
-  @if ($isNavbar)
-    @include('layouts/landing-layout/navbar')
-  @endif
-
-  <div class="layout-wrapper layout-content-navbar {{ $isMenu ? '' : 'layout-without-menu' }}">
-
-
-
-    <div class="layout-container">
-
-      @if ($isMenu)
-        @include('layouts/sections/menu/verticalMenu')
-      @endif
-
-      <!-- Layout page -->
-      <div class="layout-page">
-
-
-        <!-- Content wrapper -->
-        <div class="content-wrapper">
-
-          @if ($isFlex)
-            <div class="{{ $container }} d-flex align-items-stretch flex-grow-1 p-0">
-            @else
-              <div class="{{ $container }} flex-grow-1 p-0">
-          @endif
-
-          <!-- Content -->
-          <div class="container-fluid p-0">
-            @yield('content')
-          </div>
-          <!-- / Content -->
-
-          <!-- Footer -->
-          @if ($isFooter)
-            @include('layouts/sections/footer/footer')
-          @endif
-          <!-- / Footer -->
-
-          <div class="content-backdrop fade"></div>
-
-        </div>
-        <!-- / Content wrapper -->
-
-      </div>
-      <!-- / Layout page -->
-
-    </div>
-
-    @if ($isMenu)
-      <div class="layout-overlay layout-menu-toggle"></div>
-    @endif
-
-    <div class="drag-target"></div>
-
-  </div>
-
-  <script src="{{ asset('js/navbar.js') }}" defer></script>
-@endsection
+</html>
