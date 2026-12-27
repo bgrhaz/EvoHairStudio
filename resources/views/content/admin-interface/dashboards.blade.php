@@ -606,7 +606,8 @@
                   <input type="hidden" name="paket_layanan" id="paket_layanan">
                   <input type="hidden" name="jam_mulai" id="jam_mulai">
                   <input type="hidden" name="jam_selesai" id="jam_selesai">
-                  <input type="text" name="pesanPembatalan" class="form-control form-control-lg" placeholder="Berikan Alasan Pembatalan...">
+                  <input type="text" name="pesanPembatalan" class="form-control form-control-lg"
+                    placeholder="Berikan Alasan Pembatalan...">
                   <button type="submit" class="btn btn-danger">Membatalkan Reservasi</button>
 
                 </div>
@@ -677,7 +678,7 @@
               <div class="mb-3">
                 <label class="form-label">Tanggal Reservasi</label>
                 <input type="date" name="tanggal_reservasi" id="tanggal_reservasi" class="form-control"
-                  value="{{ date('Y-m-d') }}" min="{{ today()->format('Y-m-d') }}" required>
+                  value="{{ date('Y-m-d') }}" min="{{ today()->format('Y-m-d') }}" onclick="showPicker()" required>
               </div>
 
               <!-- Nomor Antrian -->
