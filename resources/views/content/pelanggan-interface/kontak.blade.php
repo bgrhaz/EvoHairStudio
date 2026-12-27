@@ -143,7 +143,9 @@
               <h2 class="accordion-header">
                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                   data-bs-target="#faqOne">
-                  Bagaimana cara mengubah username?
+                  <span style="color: rgba(255, 255, 255, 0.842)">
+                    Bagaimana cara mengubah username?
+                  </span>
                 </button>
               </h2>
               <div id="faqOne" class="accordion-collapse collapse" data-bs-parent="#contactFAQ">
@@ -158,7 +160,9 @@
               <h2 class="accordion-header">
                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                   data-bs-target="#faqTwo">
-                  Bagaimana cara mengganti password?
+                  <span style="color: rgba(255, 255, 255, 0.842)">
+                    Bagaimana cara mengganti password?
+                  </span>
                 </button>
               </h2>
               <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#contactFAQ">
@@ -173,7 +177,9 @@
               <h2 class="accordion-header">
                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                   data-bs-target="#faqThree">
-                  Bagaimana menghubungi admin?
+                  <span style="color: rgba(255, 255, 255, 0.842)">
+                    Bagaimana menghubungi admin?
+                  </span>
                 </button>
               </h2>
               <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#contactFAQ">
