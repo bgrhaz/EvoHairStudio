@@ -83,17 +83,17 @@
           <div class="hero-stats">
             <div>
               <h3>09.00</h3>
-              <p>Opening Time</p>
+              <p>Waktu Buka</p>
             </div>
 
             <div>
               <h3>22.00</h3>
-              <p>Closing Time</p>
+              <p>Waktu Tutup</p>
             </div>
 
             <div>
-              <h3>DAILY</h3>
-              <p>Open Everyday</p>
+              <h3>SETIAP HARI</h3>
+              <p>Buka Setiap Hari</p>
             </div>
           </div>
 
@@ -126,7 +126,7 @@
 
         <div>
           <span class="section-label">
-            OUR PROFESSIONAL TEAM
+            TIM PROFESSIONAL KAMI
           </span>
 
           <h2>
@@ -266,7 +266,7 @@
       <div class="about-text">
 
         <span class="section-label">
-          ABOUT DIMENSI EVO
+          TENTANG DIMENSI EVO
         </span>
 
         <h2>
@@ -311,11 +311,11 @@
         <div class="location-text">
 
           <span class="section-label">
-            FIND OUR LOCATION
+            TEMUKAN LOKASI KAMI
           </span>
 
           <h2 class="text-dark">
-            Visit Our <span>Studio.</span>
+            Kunjungi <span>Studio</span> Kami.
           </h2>
 
           <p>
@@ -374,7 +374,7 @@
     <section class="cta-section">
 
       <span class="section-label">
-        YOUR NEXT LOOK STARTS HERE
+        PENAMPILAN ANDA SELANJUTNYA DIMULAI DARI SINI
       </span>
 
       <h2>
