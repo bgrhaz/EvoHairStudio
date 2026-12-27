@@ -57,7 +57,7 @@
 
             <div class="account-actions mt-4">
               <button type="submit" class="btn btn-save-account">
-                <i class="ti ti-device-floppy me-1"></i>
+                <i class="ri-save-line me-1"></i>
                 Simpan Perubahan
               </button>
 

@@ -10,7 +10,7 @@
     <div class="reservasi-header">
       <div class="">
         <span class="reservasi-eyebrow">DIMENSI EVO HAIR STUDIO</span>
-        <h2 class="text-dark">Form Pengajuan Reservasi</h2>
+        <h2>Form Pengajuan Reservasi</h2>
         <p>Temukan gaya terbaikmu bersama barberman pilihan.</p>
       </div>
 
@@ -43,7 +43,7 @@
 
             <span class="barber-role">PROFESSIONAL BARBER</span>
 
-            <h3 class="text-dark">{{ $barberman->nama_pegawai }}</h3>
+            <h3>{{ $barberman->nama_pegawai }}</h3>
 
             <p class="profile-subtitle">
               Barberman DIMENSI EVO HAIR STUDIO
@@ -83,7 +83,7 @@
           <div class="reservation-form-header">
             <div>
               <span class="form-eyebrow">BOOKING INFORMATION</span>
-              <h3 class="text-dark">Detail Reservasi</h3>
+              <h3>Detail Reservasi</h3>
               <p>Lengkapi informasi berikut untuk mengajukan reservasi.</p>
             </div>
 
@@ -159,7 +159,7 @@
 
                 <div class="schedule-heading">
                   <div>
-                    <h5 class="text-dark">Pilih Jam Reservasi</h5>
+                    <h5>Pilih Jam Reservasi</h5>
                     <p>Silakan pilih salah satu waktu yang tersedia.</p>
                   </div>
 
@@ -257,7 +257,7 @@
       <div class="gallery-header">
         <div>
           <span class="form-eyebrow">BARBERMAN ACHIEVEMENT</span>
-          <h3 class="text-dark">Portofolio & Sertifikat</h3>
+          <h3>Portofolio & Sertifikat</h3>
           <p>Lihat hasil karya dan pencapaian barberman kami.</p>
         </div>
       </div>
@@ -314,7 +314,7 @@
 
                   <div class="portfolio-info">
 
-                    <h5 class="text-primary">{{ $portofolio->judul }}</h5>
+                    <h5>{{ $portofolio->judul }}</h5>
 
                     <p>{{ $portofolio->deskripsi }}</p>
 
@@ -329,7 +329,7 @@
               <div class="col-12">
                 <div class="gallery-empty">
                   <i class="ri-image-line"></i>
-                  <h5 class="text-dark">Belum Ada Portofolio</h5>
+                  <h5>Belum Ada Portofolio</h5>
                   <p>Portofolio barberman belum tersedia.</p>
                 </div>
               </div>
@@ -358,7 +358,7 @@
 
                   <div class="portfolio-info">
 
-                    <h5 class="text-dark">{{ $sertifikat->judul }}</h5>
+                    <h5>{{ $sertifikat->judul }}</h5>
 
                     <p>{{ $sertifikat->deskripsi }}</p>
 
@@ -373,7 +373,7 @@
               <div class="col-12">
                 <div class="gallery-empty">
                   <i class="ri-award-line"></i>
-                  <h5 class="text-dark">Belum Ada Sertifikat</h5>
+                  <h5>Belum Ada Sertifikat</h5>
                   <p>Sertifikat barberman belum tersedia.</p>
                 </div>
               </div>

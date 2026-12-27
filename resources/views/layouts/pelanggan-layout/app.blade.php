@@ -31,6 +31,10 @@
 
 @endphp
 
+@section('theme-css')
+  @vite(['resources/css/pelanggan.css'])
+@endsection
+
 @section('layoutContent')
   {{-- NAVBAR --}}
   @if ($isNavbar)
@@ -56,6 +60,7 @@
 
             <div class="footer-top">
               <div>
+                <img src="{{ asset('assets/landing/logo-white.png') }}" alt="Logo Dimensi Evo">
                 <strong>DIMENSI EVO HAIR STUDIO</strong>
                 <p>Look good. Feel confident.</p>
               </div>

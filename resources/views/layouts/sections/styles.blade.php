@@ -22,5 +22,9 @@
 @yield('page-style')
 
 <!-- app CSS -->
-@vite(['resources/css/app.css'])
+@hasSection('theme-css')
+  @yield('theme-css')
+@else
+  @vite(['resources/css/app.css'])
+@endif
 <!-- END: app CSS-->

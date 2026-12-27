@@ -102,7 +102,7 @@
         <div class="hero-right">
 
           <div class="hero-image-wrapper">
-            <img src="{{ asset('assets/json/img/barbershop.png') }}" alt="DIMENSI EVO HAIR STUDIO" class="hero-image">
+            <img src="{{ asset('assets/landing/why.png') }}" alt="DIMENSI EVO HAIR STUDIO" class="hero-image">
 
             <div class="hero-image-label">
               <span>DIMENSI EVO HAIR STUDIO</span>
@@ -230,15 +230,15 @@
           <div class="carousel-inner">
 
             <div class="carousel-item active">
-              <img src="{{ asset('assets/json/img/barbershop.png') }}" alt="DIMENSI EVO Gallery">
+              <img src="{{ asset('assets/landing/why.png') }}" alt="DIMENSI EVO Gallery">
             </div>
 
             <div class="carousel-item">
-              <img src="{{ asset('assets/json/img/barbershop.png') }}" alt="DIMENSI EVO Gallery">
+              <img src="{{ asset('assets/landing/why.png') }}" alt="DIMENSI EVO Gallery">
             </div>
 
             <div class="carousel-item">
-              <img src="{{ asset('assets/json/img/barbershop.png') }}" alt="DIMENSI EVO Gallery">
+              <img src="{{ asset('assets/landing/why.png') }}" alt="DIMENSI EVO Gallery">
             </div>
 
           </div>
@@ -314,7 +314,7 @@
             TEMUKAN LOKASI KAMI
           </span>
 
-          <h2 class="text-dark">
+          <h2>
             Kunjungi <span>Studio</span> Kami.
           </h2>
 

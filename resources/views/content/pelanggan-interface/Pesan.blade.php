@@ -82,7 +82,7 @@
       <!-- DAFTAR PESAN -->
       <div class="inbox-card">
         <div class="inbox-card-header">
-          <h4 class="text-dark">Daftar Pesan</h4>
+          <h4>Daftar Pesan</h4>
         </div>
 
         <div class="table-responsive">
@@ -138,7 +138,7 @@
         <div class="help-content">
           <div class="help-icon">✉</div>
 
-          <h4 class="text-primary">Membutuhkan bantuan?</h4>
+          <h4>Membutuhkan bantuan?</h4>
 
           <p>
             Tim kami siap membantu Anda menyelesaikan
@@ -176,28 +176,28 @@
 
             <div class="mb-3">
               <label class="form-label fw-bold">Nama Pengirim</label>
-              <div class="form-control bg-light" id="namaPengirim">
+              <div class="form-control" id="namaPengirim">
                 Admin DIMENSI EVO
               </div>
             </div>
 
             <div class="mb-3">
               <label class="form-label fw-bold">Subjek</label>
-              <div class="form-control bg-light" id="subjekPesan">
+              <div class="form-control" id="subjekPesan">
                 Reservasi Berhasil
               </div>
             </div>
 
             <div class="mb-3">
               <label class="form-label fw-bold">Tanggal</label>
-              <div class="form-control bg-light" id="tanggalPesan">
+              <div class="form-control" id="tanggalPesan">
                 25 November 2026
               </div>
             </div>
 
             <div class="mb-3">
               <label class="form-label fw-bold">Isi Pesan</label>
-              <div class="form-control bg-light message-text" id="isiPesan">
+              <div class="form-control message-text" id="isiPesan">
                 Selamat! Reservasi Anda berhasil dikonfirmasi.
                 Terima kasih telah memilih DIMENSI EVO HAIR STUDIO.
                 Kami tunggu kedatangan Anda!

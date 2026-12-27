@@ -24,13 +24,13 @@
         <div class="col-md-4">
           <div class="contact-info-card">
             <div class="contact-icon">
-              <i class="ti ti-brand-whatsapp"></i>
+              <i class="ri-whatsapp-line"></i>
             </div>
             <h6>WhatsApp</h6>
             <p>Hubungi admin secara langsung.</p>
             <a href="https://wa.me/6281234567890" target="_blank">
               Hubungi Sekarang
-              <i class="ti ti-arrow-up-right"></i>
+              <i class="ri-arrow-right-up-line"></i>
             </a>
           </div>
         </div>
@@ -38,13 +38,13 @@
         <div class="col-md-4">
           <div class="contact-info-card">
             <div class="contact-icon">
-              <i class="ti ti-mail"></i>
+              <i class="ri-mail-line"></i>
             </div>
             <h6>Email</h6>
             <p>Kirim pertanyaan melalui email.</p>
             <a href="mailto:admin@example.com">
               Kirim Email
-              <i class="ti ti-arrow-up-right"></i>
+              <i class="ri-arrow-right-up-line"></i>
             </a>
           </div>
         </div>
@@ -52,7 +52,7 @@
         <div class="col-md-4">
           <div class="contact-info-card">
             <div class="contact-icon">
-              <i class="ti ti-clock"></i>
+              <i class="ri-time-line"></i>
             </div>
             <h6>Jam Operasional</h6>
             <p>Senin - Jumat</p>
@@ -111,7 +111,7 @@
 
             <div class="mt-4">
               <button type="submit" class="btn btn-send-message">
-                <i class="ti ti-send me-1"></i>
+                <i class="ri-send-plane-line me-1"></i>
                 Kirim Pesan
               </button>
             </div>
@@ -143,7 +143,7 @@
               <h2 class="accordion-header">
                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                   data-bs-target="#faqOne">
-                  <span style="color: rgba(255, 255, 255, 0.842)">
+                  <span>
                     Bagaimana cara mengubah username?
                   </span>
                 </button>
@@ -160,7 +160,7 @@
               <h2 class="accordion-header">
                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                   data-bs-target="#faqTwo">
-                  <span style="color: rgba(255, 255, 255, 0.842)">
+                  <span>
                     Bagaimana cara mengganti password?
                   </span>
                 </button>
@@ -177,7 +177,7 @@
               <h2 class="accordion-header">
                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                   data-bs-target="#faqThree">
-                  <span style="color: rgba(255, 255, 255, 0.842)">
+                  <span>
                     Bagaimana menghubungi admin?
                   </span>
                 </button>
@@ -194,7 +194,7 @@
           </div>
 
           <div class="contact-help-box mt-4">
-            <i class="ti ti-headset"></i>
+            <i class="ri-customer-service-2-line"></i>
             <h6>Masih membutuhkan bantuan?</h6>
             <p>
               Tim kami siap membantu Anda menyelesaikan
