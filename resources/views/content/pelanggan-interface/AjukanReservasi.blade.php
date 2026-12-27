@@ -9,7 +9,6 @@
     <!-- HEADER -->
     <div class="reservasi-header">
       <div class="">
-        <span class="reservasi-eyebrow">DIMENSI EVO HAIR STUDIO</span>
         <h2>Form Pengajuan Reservasi</h2>
         <p>Temukan gaya terbaikmu bersama barberman pilihan.</p>
       </div>
@@ -33,15 +32,9 @@
                   ? asset('storage/' . $foto->foto)
                   : 'https://i.pinimg.com/originals/75/4d/35/754d3502a5b2bd7007e4eef9fc8fac25.jpg' }}"
               alt="Foto {{ $barberman->nama_pegawai }}" class="reservation-barber-photo">
-
-            <span class="profile-status">
-              <span></span> Aktif
-            </span>
           </div>
 
           <div class="profile-information">
-
-            <span class="barber-role">PROFESSIONAL BARBER</span>
 
             <h3>{{ $barberman->nama_pegawai }}</h3>
 
@@ -82,7 +75,6 @@
 
           <div class="reservation-form-header">
             <div>
-              <span class="form-eyebrow">BOOKING INFORMATION</span>
               <h3>Detail Reservasi</h3>
               <p>Lengkapi informasi berikut untuk mengajukan reservasi.</p>
             </div>
@@ -256,7 +248,6 @@
 
       <div class="gallery-header">
         <div>
-          <span class="form-eyebrow">BARBERMAN ACHIEVEMENT</span>
           <h3>Portofolio & Sertifikat</h3>
           <p>Lihat hasil karya dan pencapaian barberman kami.</p>
         </div>

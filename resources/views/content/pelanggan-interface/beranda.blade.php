@@ -166,18 +166,10 @@
                       : 'https://i.pinimg.com/originals/75/4d/35/754d3502a5b2bd7007e4eef9fc8fac25.jpg' }}"
                   alt="Foto {{ $barberman->nama_pegawai }}" class="barber-photo">
 
-                <span class="status-badge">
-                  <span></span>
-                  Aktif
-                </span>
-
               </div>
 
               {{-- INFORMASI BARBERMAN --}}
               <div class="barber-info">
-
-                <span class="barber-role">PROFESSIONAL BARBER</span>
-
                 <h4>{{ $barberman->nama_pegawai }}</h4>
 
                 <p class="barber-description">
