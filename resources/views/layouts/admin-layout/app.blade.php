@@ -27,6 +27,10 @@
   $container = 'container-xxl';
 @endphp
 
+@section('theme-css')
+  @vite(['resources/css/panel.css'])
+@endsection
+
 @section('layoutContent')
   <div class="layout-wrapper layout-content-navbar {{ $isMenu ? '' : 'layout-without-menu' }}">
 

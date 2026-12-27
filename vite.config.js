@@ -45,6 +45,7 @@ export default defineConfig({
         'resources/css/landing.css',
         'resources/js/landing.js',
         'resources/css/pelanggan.css',
+        'resources/css/panel.css',
         ...pageJsFiles,
         ...vendorJsFiles,
         ...LibsJsFiles,

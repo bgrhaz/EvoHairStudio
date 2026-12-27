@@ -54,7 +54,7 @@
                 badge.textContent = 'Sudah Dibaca';
                 namaPengirim.textContent = nama;
                 emailPengirim.textContent = email;
-                tanggalPesan.innerHTML = `<i class="ti ti-calendar"></i> ${tanggal}`;
+                tanggalPesan.innerHTML = `<i class="ri-calendar-line"></i> ${tanggal}`;
                 subjekPesan.textContent = subjek;
                 pesanPengirim.textContent = pesan;
 
@@ -90,16 +90,16 @@
     <div class="col-12">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
-          <h4 style="color: #e9c44d; font-weight: 700;">
+          <h4>
             Pesan Masuk
           </h4>
-          <p class="mb-0" style="color: #999;">
+          <p class="mb-0">
             Daftar pesan yang dikirim oleh pelanggan.
           </p>
         </div>
 
-        <div style="color: #e9c44d;">
-          <i class="ti ti-mail me-1"></i>
+        <div>
+          <i class="ri-mail-line me-1"></i>
           {{-- {{ $pesan->total() }} Pesan --}}
         </div>
       </div>
@@ -107,10 +107,10 @@
 
     {{-- Daftar Pesan --}}
     <div class="col-12">
-      <div class="card" style="background: #171717; border: 1px solid #302a1d;">
+      <div class="card">
 
-        <div class="card-header" style="border-bottom: 1px solid #302a1d;">
-          <h5 class="mb-0" style="color: #e9c44d;">
+        <div class="card-header">
+          <h5 class="mb-0">
             Daftar Pesan Pelanggan
           </h5>
         </div>
@@ -118,7 +118,7 @@
         <div class="table-responsive">
           <table class="table table-hover">
             <thead>
-              <tr style="color: #e9c44d;">
+              <tr>
                 <th>No</th>
                 <th>Nama Pengirim</th>
                 <th>Email</th>
@@ -131,7 +131,7 @@
 
             <tbody>
               @foreach ($DataPesan as $pesan)
-                <tr style="color: #ddd;" id="pesan-{{ $pesan->id_pesan }}">
+                <tr id="pesan-{{ $pesan->id_pesan }}">
                   <td>{{ ($DataPesan->currentPage() - 1) * $DataPesan->perPage() + $loop->iteration }}</td>
                   <td>{{ $pesan->nama_pengirim }}</td>
                   <td>{{ $pesan->email }}</td>
@@ -151,13 +151,13 @@
                   </td>
                   <td>
 
-                    <button type="button" class="btn btn-sm" style="background: #d5ae32; color: #171717;"
+                    <button type="button" class="btn btn-sm btn-primary" 
                       data-bs-toggle="modal" data-bs-target="#modalBacaPesan"
                       data-nama-pengirim="{{ $pesan->nama_pengirim }}" data-email-pengirim="{{ $pesan->email }}"
                       data-tanggal-pesan="{{ $pesan->tanggal }}" data-subjek-pesan="{{ $pesan->subjek }}"
                       data-isi-pesan="{{ $pesan->pesan }}" data-id="{{ $pesan->id_pesan }}"
                       data-url="{{ route('admin.pesan.dibaca', $pesan->id_pesan) }}">
-                      <i class="ti ti-eye"></i>
+                      <i class="ri-eye-line"></i>
                       Baca Pesan
                     </button>
 
@@ -192,7 +192,7 @@
         <div class="modal-header modal-pesan-header">
           <div>
             <div class="d-flex align-items-center gap-2 mb-1">
-              <i class="ti ti-mail-opened" style="color: #e9c44d; font-size: 23px;"></i>
+              <i class="ri-mail-open-line"></i>
               <h5 class="modal-title mb-0" id="modalBacaPesanLabel">
                 Detail Pesan
               </h5>
@@ -255,12 +255,12 @@
         <div class="modal-footer modal-pesan-footer">
 
           <button type="button" class="btn btn-tutup-pesan" data-bs-dismiss="modal">
-            <i class="ti ti-x me-1"></i>
+            <i class="ri-close-line me-1"></i>
             Tutup
           </button>
 
           <a href="mailto:rendi@gmail.com" class="btn btn-balaspesan">
-            <i class="ti ti-mail me-1"></i>
+            <i class="ri-mail-line me-1"></i>
             Balas Pesan
           </a>
 

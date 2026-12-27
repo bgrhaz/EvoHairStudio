@@ -17,20 +17,20 @@
   --devo-surface: #1b1b1b;
   --devo-surface-raised: #222222;
   --devo-border: #34302a;
-  --devo-gold: #d4af37;
-  --devo-gold-light: #f0d778;
-  --devo-gold-dark: #a98519;
-  --devo-text: #f4f1e8;
-  --devo-muted: #aaa69b;
+  --devo-gold: #2cce42;
+  --devo-gold-light: #9beaa6;
+  --devo-gold-dark: #229f32;
+  --devo-text: #f1f1f1;
+  --devo-muted: #a6a6a6;
   --devo-danger: #e05252;
   --devo-success: #43b581;
   --bs-body-bg: var(--devo-bg);
   --bs-body-color: var(--devo-text);
   --bs-border-color: var(--devo-border);
   --bs-primary: var(--devo-gold);
-  --bs-primary-rgb: 212, 175, 55;
+  --bs-primary-rgb: 44, 206, 66;
   --bs-link-color: var(--devo-gold-light);
-  --bs-link-hover-color: #ffe69a;
+  --bs-link-hover-color: #c5f3cb;
 }
 
 html,
@@ -51,8 +51,8 @@ body,
 
 body {
   background-image:
-    radial-gradient(ellipse at 12% 0%, rgba(212, 175, 55, 0.075), transparent 34%),
-    radial-gradient(ellipse at 95% 95%, rgba(212, 175, 55, 0.035), transparent 30%);
+    radial-gradient(ellipse at 12% 0%, rgba(44, 206, 66, 0.075), transparent 34%),
+    radial-gradient(ellipse at 95% 95%, rgba(44, 206, 66, 0.035), transparent 30%);
   background-attachment: fixed;
 }
 
@@ -91,7 +91,7 @@ a {
   color: var(--devo-gold-light);
 }
 a:hover {
-  color: #ffe69a;
+  color: #c5f3cb;
 }
 
 ::selection {
@@ -145,7 +145,7 @@ hr,
 
 .app-brand-logo svg,
 .app-brand-logo img {
-  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.18));
+  filter: drop-shadow(0 0 8px rgba(44, 206, 66, 0.18));
 }
 
 /* Navigation */
@@ -170,14 +170,14 @@ hr,
 .menu-inner .menu-header-text,
 .navbar .nav-link,
 .navbar .dropdown-toggle {
-  color: #d6d1c5 !important;
+  color: #d1d1d1 !important;
 }
 
 .menu-inner .menu-item .menu-link:hover,
 .menu-inner .menu-item.active > .menu-link,
 .menu-inner .menu-item.open > .menu-link {
   color: var(--devo-gold-light) !important;
-  background: rgba(212, 175, 55, 0.1) !important;
+  background: rgba(44, 206, 66, 0.1) !important;
 }
 
 .menu-inner .menu-item.active > .menu-link {
@@ -203,17 +203,17 @@ hr,
 .btn-primary,
 .btn-primary:focus,
 .btn-check:checked + .btn-outline-primary {
-  color: #17140b !important;
+  color: #141414 !important;
   background: linear-gradient(135deg, var(--devo-gold-light), var(--devo-gold)) !important;
   border-color: var(--devo-gold) !important;
   font-weight: 700;
-  box-shadow: 0 5px 16px rgba(212, 175, 55, 0.16);
+  box-shadow: 0 5px 16px rgba(44, 206, 66, 0.16);
 }
 
 .btn-primary:hover {
   color: #111 !important;
-  background: #f3d66e !important;
-  border-color: #f3d66e !important;
+  background: #9aeaa5 !important;
+  border-color: #9aeaa5 !important;
   transform: translateY(-1px);
 }
 
@@ -222,16 +222,16 @@ hr,
   border-color: var(--devo-gold-dark) !important;
 }
 .btn-outline-primary:hover {
-  color: #15120a !important;
+  color: #121212 !important;
   background: var(--devo-gold) !important;
   border-color: var(--devo-gold) !important;
 }
 
 .btn-secondary,
 .btn-outline-secondary {
-  color: #e5e0d5 !important;
+  color: #e0e0e0 !important;
   background-color: #303030 !important;
-  border-color: #4a453b !important;
+  border-color: #454545 !important;
 }
 .btn-secondary:hover,
 .btn-outline-secondary:hover {
@@ -252,7 +252,7 @@ hr,
   border-color: #237a55 !important;
 }
 .btn-warning {
-  color: #17140b !important;
+  color: #141414 !important;
   background: var(--devo-gold) !important;
   border-color: var(--devo-gold) !important;
 }
@@ -265,21 +265,21 @@ hr,
 .form-select:focus {
   color: var(--devo-text) !important;
   background-color: #242424 !important;
-  border-color: #494235 !important;
+  border-color: #434343 !important;
 }
 
 .form-control::placeholder {
-  color: #898579 !important;
+  color: #858585 !important;
   opacity: 1;
 }
 .form-control:focus,
 .form-select:focus {
   border-color: var(--devo-gold) !important;
-  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15) !important;
+  box-shadow: 0 0 0 0.2rem rgba(44, 206, 66, 0.15) !important;
 }
 .form-control:disabled,
 .form-control[readonly] {
-  color: #bdb7a9 !important;
+  color: #b7b7b7 !important;
   background: #202020 !important;
 }
 .form-select option {
@@ -288,7 +288,7 @@ hr,
 }
 .form-check-input {
   background-color: #292929;
-  border-color: #71664b;
+  border-color: #676767;
 }
 .form-check-input:checked {
   background-color: var(--devo-gold);
@@ -296,7 +296,7 @@ hr,
 }
 .form-check-input:focus {
   border-color: var(--devo-gold);
-  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.16);
+  box-shadow: 0 0 0 0.2rem rgba(44, 206, 66, 0.16);
 }
 input[type='date']::-webkit-calendar-picker-indicator {
   filter: invert(1);
@@ -307,8 +307,8 @@ input[type='date']::-webkit-calendar-picker-indicator {
   --bs-table-color: var(--devo-text);
   --bs-table-bg: transparent;
   --bs-table-border-color: var(--devo-border);
-  --bs-table-hover-color: #fff4cf;
-  --bs-table-hover-bg: rgba(212, 175, 55, 0.055);
+  --bs-table-hover-color: #e5f9e8;
+  --bs-table-hover-bg: rgba(44, 206, 66, 0.055);
   color: var(--devo-text) !important;
   border-color: var(--devo-border) !important;
 }
@@ -321,26 +321,26 @@ input[type='date']::-webkit-calendar-picker-indicator {
 .table-light th,
 .table-light td {
   color: var(--devo-gold-light) !important;
-  background: #29251b !important;
+  background: #252525 !important;
   font-weight: 700;
 }
 .table-hover tbody tr:hover {
-  --bs-table-accent-bg: rgba(212, 175, 55, 0.06);
+  --bs-table-accent-bg: rgba(44, 206, 66, 0.06);
 }
 
 /* Badges and alerts */
 .bg-label-primary {
   color: var(--devo-gold-light) !important;
-  background: rgba(212, 175, 55, 0.14) !important;
+  background: rgba(44, 206, 66, 0.14) !important;
 }
 .badge.bg-primary {
-  color: #17140b !important;
+  color: #141414 !important;
   background: var(--devo-gold) !important;
 }
 .alert-primary {
-  color: #f4df9b !important;
-  background: rgba(212, 175, 55, 0.1) !important;
-  border-color: rgba(212, 175, 55, 0.35) !important;
+  color: #b1efba !important;
+  background: rgba(44, 206, 66, 0.1) !important;
+  border-color: rgba(44, 206, 66, 0.35) !important;
 }
 .alert,
 .alert * {
@@ -364,12 +364,12 @@ input[type='date']::-webkit-calendar-picker-indicator {
   background: #000 !important;
 }
 .dropdown-item {
-  color: #e6e0d3 !important;
+  color: #e0e0e0 !important;
 }
 .dropdown-item:hover,
 .dropdown-item:focus {
   color: var(--devo-gold-light) !important;
-  background: rgba(212, 175, 55, 0.1) !important;
+  background: rgba(44, 206, 66, 0.1) !important;
 }
 .btn-close {
   filter: invert(1) grayscale(1);
@@ -400,7 +400,7 @@ img.border-primary {
 .btn-check:checked + .btn-outline-primary {
   background: var(--devo-gold) !important;
   border-color: var(--devo-gold) !important;
-  color: #15120a !important;
+  color: #121212 !important;
 }
 .btn-check:disabled + .btn-outline-danger,
 .btn-check:disabled + .btn-outline-primary {
@@ -428,7 +428,7 @@ img.border-primary {
   border-color: var(--devo-border) !important;
 }
 .page-item.active .page-link {
-  color: #17140b !important;
+  color: #141414 !important;
   background: var(--devo-gold) !important;
   border-color: var(--devo-gold) !important;
 }
@@ -456,7 +456,7 @@ footer,
     transform 0.2s ease;
 }
 .card:hover {
-  border-color: rgba(212, 175, 55, 0.32) !important;
+  border-color: rgba(44, 206, 66, 0.32) !important;
 }
 @media (max-width: 767.98px) {
   .card {
@@ -477,7 +477,7 @@ footer,
 
 /* Warna teks label */
 .form-floating > label {
-  color: #d4af37 !important;
+  color: #2cce42 !important;
 }
 
 /* =================================
@@ -493,19 +493,19 @@ footer,
 
   border-radius: 50%;
   background: linear-gradient(145deg, #2b2b2b, #171717);
-  border: 1px solid #b89635;
+  border: 1px solid #33b044;
 
-  color: #e5c45b;
+  color: #67df77;
   font-size: 21px;
 
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.12);
+  box-shadow: 0 0 10px rgba(44, 206, 66, 0.12);
   transition: all 0.25s ease;
 }
 
 .avatar-gold:hover {
-  background: #d4af37;
+  background: #2cce42;
   color: #171717;
-  box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 0 14px rgba(44, 206, 66, 0.3);
   transform: scale(1.05);
 }
 
@@ -588,7 +588,7 @@ footer,
 
 .login-btn:hover,
 .btn-black:hover {
-  background: #d6ad24;
+  background: #2bcc41;
   color: #111;
 }
 
@@ -717,7 +717,7 @@ footer,
 }
 
 .barber-photo {
-  border: 2px solid #d6ad24;
+  border: 2px solid #2bcc41;
   margin-bottom: 20px;
 }
 
@@ -978,7 +978,7 @@ body:has(.customer-fullpage) .content-backdrop {
 .btnDaftar-blink:hover {
   animation: blink 0.2s ease-in-out;
   background: linear-gradient(rgba(63, 63, 57, 0.534)) !important;
-  box-shadow: 0px 0px 5px rgba(87, 73, 24, 0.673);
+  box-shadow: 0px 0px 5px rgba(24, 85, 32, 0.673);
 }
 
 @keyframes blink {
@@ -1222,7 +1222,7 @@ body:has(.customer-fullpage) .content-backdrop {
 
 .account-settings {
   background: #ffffff !important;
-  border: 1px solid #eee9dc !important;
+  border: 1px solid #e9e9e9 !important;
   border-radius: 14px !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.045) !important;
   overflow: hidden;
@@ -1231,7 +1231,7 @@ body:has(.customer-fullpage) .content-backdrop {
 /* Header Card */
 .account-settings .card-header {
   background: #ffffff !important;
-  border-bottom: 1px solid #f0ede5 !important;
+  border-bottom: 1px solid #ededed !important;
   padding: 22px 25px;
 }
 
@@ -1262,7 +1262,7 @@ body:has(.customer-fullpage) .content-backdrop {
 /* Input */
 .account-settings .form-control {
   background-color: #fafafa !important;
-  border: 1px solid #e5e1d7 !important;
+  border: 1px solid #e1e1e1 !important;
   border-radius: 8px !important;
   color: #333333 !important;
   padding: 11px 14px;
@@ -1271,21 +1271,21 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .account-settings .form-control::placeholder {
-  color: #aaa49a !important;
+  color: #a5a5a5 !important;
 }
 
 .account-settings .form-control:focus {
   background-color: #ffffff !important;
-  border-color: #d6b43e !important;
-  box-shadow: 0 0 0 3px rgba(214, 180, 62, 0.13) !important;
+  border-color: #2dd243 !important;
+  box-shadow: 0 0 0 3px rgba(45, 210, 67, 0.13) !important;
   outline: none;
 }
 
 /* Tombol Simpan */
 .account-settings .btn-save-account {
-  background: linear-gradient(135deg, #f1d36b, #d5ae32) !important;
-  color: #292313 !important;
-  border: 1px solid #d5ae32 !important;
+  background: linear-gradient(135deg, #93e89e, #2ccd41) !important;
+  color: #232323 !important;
+  border: 1px solid #2ccd41 !important;
   border-radius: 8px;
   padding: 10px 22px;
   font-weight: 700;
@@ -1293,8 +1293,8 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .account-settings .btn-save-account:hover {
-  background: linear-gradient(135deg, #dfbf4e, #c49c25) !important;
-  box-shadow: 0 4px 12px rgba(197, 158, 40, 0.22);
+  background: linear-gradient(135deg, #55db67, #27b93b) !important;
+  box-shadow: 0 4px 12px rgba(40, 187, 59, 0.22);
   transform: translateY(-1px);
 }
 
@@ -1311,7 +1311,7 @@ body:has(.customer-fullpage) .content-backdrop {
 
 .account-settings .btn-reset-account:hover {
   background: #ececec !important;
-  border-color: #d5ae32 !important;
+  border-color: #2ccd41 !important;
   color: #333333 !important;
 }
 
@@ -1348,7 +1348,7 @@ body:has(.customer-fullpage) .content-backdrop {
 /* Contact Info Cards */
 .contact-info-card {
   background: #fff;
-  border: 1px solid #eee9dc;
+  border: 1px solid #e9e9e9;
   border-radius: 12px;
   padding: 22px;
   height: 100%;
@@ -1359,14 +1359,14 @@ body:has(.customer-fullpage) .content-backdrop {
 .contact-info-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 7px 20px rgba(0, 0, 0, 0.07);
-  border-color: #e2ca78;
+  border-color: #76e285;
 }
 
 .contact-icon {
   width: 45px;
   height: 45px;
-  background: #faf5e6;
-  color: #c49c25;
+  background: #f5f5f5;
+  color: #27b93b;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -1388,14 +1388,14 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .contact-info-card a {
-  color: #bd982b !important;
+  color: #29b43c !important;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
 }
 
 .contact-info-card a:hover {
-  color: #96751c !important;
+  color: #1e8c2c !important;
 }
 
 .contact-detail {
@@ -1407,7 +1407,7 @@ body:has(.customer-fullpage) .content-backdrop {
 /* Main Contact Card */
 .contact-main-card {
   background: #fff !important;
-  border: 1px solid #eee9dc !important;
+  border: 1px solid #e9e9e9 !important;
   border-radius: 12px !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
   overflow: hidden;
@@ -1415,7 +1415,7 @@ body:has(.customer-fullpage) .content-backdrop {
 
 .contact-main-card .card-header {
   background: #fff !important;
-  border-bottom: 1px solid #f0ede5 !important;
+  border-bottom: 1px solid #ededed !important;
   padding: 20px 24px;
 }
 
@@ -1439,7 +1439,7 @@ body:has(.customer-fullpage) .content-backdrop {
 
 .contact-main-card .form-control {
   background: #fafafa !important;
-  border: 1px solid #e5e1d7 !important;
+  border: 1px solid #e1e1e1 !important;
   color: #333 !important;
   border-radius: 8px !important;
   padding: 11px 14px;
@@ -1448,8 +1448,8 @@ body:has(.customer-fullpage) .content-backdrop {
 
 .contact-main-card .form-control:focus {
   background: #fff !important;
-  border-color: #d5ae32 !important;
-  box-shadow: 0 0 0 3px rgba(213, 174, 50, 0.13) !important;
+  border-color: #2ccd41 !important;
+  box-shadow: 0 0 0 3px rgba(44, 205, 65, 0.13) !important;
 }
 
 .contact-main-card textarea {
@@ -1458,9 +1458,9 @@ body:has(.customer-fullpage) .content-backdrop {
 
 /* Send Button */
 .btn-send-message {
-  background: linear-gradient(135deg, #f1d36b, #d5ae32) !important;
-  color: #292313 !important;
-  border: 1px solid #d5ae32 !important;
+  background: linear-gradient(135deg, #93e89e, #2ccd41) !important;
+  color: #232323 !important;
+  border: 1px solid #2ccd41 !important;
   border-radius: 8px;
   padding: 11px 22px;
   font-weight: 700;
@@ -1468,14 +1468,14 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .btn-send-message:hover {
-  background: linear-gradient(135deg, #dfbf4e, #c49c25) !important;
-  box-shadow: 0 4px 12px rgba(197, 158, 40, 0.22);
+  background: linear-gradient(135deg, #55db67, #27b93b) !important;
+  box-shadow: 0 4px 12px rgba(40, 187, 59, 0.22);
   transform: translateY(-1px);
 }
 
 /* FAQ */
 .faq-card .accordion-item {
-  border: 1px solid #eee9dc !important;
+  border: 1px solid #e9e9e9 !important;
   border-radius: 8px !important;
   margin-bottom: 10px;
   overflow: hidden;
@@ -1491,8 +1491,8 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .faq-card .accordion-button:not(.collapsed) {
-  background: #faf5e6;
-  color: #a5811d;
+  background: #f5f5f5;
+  color: #219a31;
 }
 
 .faq-card .accordion-button:focus {
@@ -1512,8 +1512,8 @@ body:has(.customer-fullpage) .content-backdrop {
 
 /* Help Box */
 .contact-help-box {
-  background: #faf7ed;
-  border: 1px solid #eee4c5;
+  background: #f7f7f7;
+  border: 1px solid #c6eecb;
   border-radius: 10px;
   padding: 20px;
   text-align: center;
@@ -1521,7 +1521,7 @@ body:has(.customer-fullpage) .content-backdrop {
 
 .contact-help-box > i {
   font-size: 30px;
-  color: #c49c25;
+  color: #27b93b;
   margin-bottom: 10px;
 }
 
@@ -1537,12 +1537,12 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .btn-help {
-  background: #d5ae32 !important;
-  color: #292313 !important;
+  background: #2ccd41 !important;
+  color: #232323 !important;
 }
 
 .btn-help:hover {
-  background: #c49c25 !important;
+  background: #27b93b !important;
 }
 
 /* Responsive */
@@ -1617,7 +1617,7 @@ body:has(.customer-fullpage) .content-backdrop {
 
 .modal-pesan {
   background: #171717 !important;
-  border: 1px solid #4b3c19 !important;
+  border: 1px solid #18471e !important;
   border-radius: 14px !important;
   overflow: hidden;
   box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
@@ -1626,12 +1626,12 @@ body:has(.customer-fullpage) .content-backdrop {
 /* Header */
 .modal-pesan-header {
   background: #202020 !important;
-  border-bottom: 1px solid #3a301b !important;
+  border-bottom: 1px solid #313131 !important;
   padding: 20px 24px;
 }
 
 .modal-pesan-header .modal-title {
-  color: #e9c44d !important;
+  color: #69df79 !important;
   font-weight: 700;
   font-size: 18px;
 }
@@ -1660,9 +1660,9 @@ body:has(.customer-fullpage) .content-backdrop {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(213, 174, 50, 0.15);
-  border: 1px solid #80651e;
-  color: #e9c44d;
+  background: rgba(44, 205, 65, 0.15);
+  border: 1px solid #1c7929;
+  color: #69df79;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1694,12 +1694,12 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .pesan-waktu i {
-  color: #d5ae32;
+  color: #2ccd41;
   font-size: 16px;
 }
 
 .pesan-divider {
-  border-color: #393020;
+  border-color: #313131;
   opacity: 1;
   margin: 22px 0;
 }
@@ -1713,7 +1713,7 @@ body:has(.customer-fullpage) .content-backdrop {
 .pesan-subjek label,
 .pesan-isi label {
   display: block;
-  color: #d5ae32;
+  color: #2ccd41;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -1730,7 +1730,7 @@ body:has(.customer-fullpage) .content-backdrop {
 /* Isi Pesan */
 .pesan-content {
   background: #202020;
-  border: 1px solid #393020;
+  border: 1px solid #313131;
   border-radius: 9px;
   padding: 20px;
   color: #ccc;
@@ -1747,7 +1747,7 @@ body:has(.customer-fullpage) .content-backdrop {
 /* Footer */
 .modal-pesan-footer {
   background: #202020;
-  border-top: 1px solid #393020 !important;
+  border-top: 1px solid #313131 !important;
   padding: 16px 24px;
 }
 
@@ -1764,8 +1764,8 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .btn-balaspesan {
-  background: #d5ae32 !important;
-  border: 1px solid #d5ae32 !important;
+  background: #2ccd41 !important;
+  border: 1px solid #2ccd41 !important;
   color: #171717 !important;
   border-radius: 7px;
   padding: 9px 18px;
@@ -1773,7 +1773,7 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .btn-balaspesan:hover {
-  background: #e9c44d !important;
+  background: #69df79 !important;
   color: #171717 !important;
 }
 
@@ -1828,7 +1828,7 @@ body:has(.customer-fullpage) .content-backdrop {
 .inbox-card,
 .help-card {
   background: white;
-  border: 1px solid #eee8dc;
+  border: 1px solid #e8e8e8;
   border-radius: 14px;
   padding: 28px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
@@ -1848,8 +1848,8 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .inbox-card-header span {
-  background: #fbf5e9;
-  color: #aa801c;
+  background: #f5f5f5;
+  color: #219b31;
   padding: 7px 13px;
   border-radius: 20px;
   font-size: 12px;
@@ -1918,7 +1918,7 @@ body:has(.customer-fullpage) .content-backdrop {
 /* BUTTON */
 .btn-read,
 .btn-help {
-  background: #d9ae32;
+  background: #2cce41;
   color: #222;
   border: none;
   border-radius: 7px;
@@ -1932,7 +1932,7 @@ body:has(.customer-fullpage) .content-backdrop {
 
 .btn-read:hover,
 .btn-help:hover {
-  background: #c59b23;
+  background: #27b93b;
   color: #222;
   transform: translateY(-2px);
 }
@@ -1943,8 +1943,8 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .help-content {
-  background: #fcf9f1;
-  border: 1px solid #f0e4c5;
+  background: #f9f9f9;
+  border: 1px solid #c4f0ca;
   border-radius: 12px;
   padding: 28px 20px;
   text-align: center;
@@ -1953,7 +1953,7 @@ body:has(.customer-fullpage) .content-backdrop {
 .help-icon {
   font-size: 35px;
   margin-bottom: 12px;
-  color: #c69b2b;
+  color: #28b93c;
 }
 
 .help-content h4 {
@@ -2029,8 +2029,8 @@ body:has(.customer-fullpage) .content-backdrop {
   height: 42px;
   display: grid;
   place-items: center;
-  background: #fbf2dc;
-  color: #b58a24;
+  background: #f2f2f2;
+  color: #23a735;
   border-radius: 50%;
   font-weight: bold;
 }
@@ -2083,7 +2083,7 @@ body:has(.customer-fullpage) .content-backdrop {
 }
 
 .btn-close {
-  background: #d9ae32;
+  background: #2cce41;
   border: none;
   border-radius: 6px;
   padding: 9px 22px;
@@ -2183,8 +2183,8 @@ body:has(.customer-fullpage) .content-backdrop {
   --bg-card: #ffffff;
   --bg-input: #ffffff;
   --border-color: #e5e5e5;
-  --gold: #c49b2e;
-  --gold-hover: #a9821d;
+  --gold: #2bb93e;
+  --gold-hover: #219c32;
   --text-main: #242424;
   --text-muted: #777777;
   background: var(--bg-main);
@@ -2274,7 +2274,7 @@ body:has(.reservasi-page) {
   background-color: #ffffff;
   color: #242424;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(196, 155, 46, 0.12);
+  box-shadow: 0 0 0 3px rgba(43, 185, 62, 0.12);
 }
 
 .reservasi-page .form-control[readonly] {
@@ -2289,8 +2289,8 @@ body:has(.reservasi-page) {
 /* PILIHAN JAM */
 
 .reservasi-page .btn-outline-primary {
-  color: #8c6a16;
-  border-color: #e3d5ad;
+  color: #1b8029;
+  border-color: #ace3b4;
   background: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -2540,9 +2540,9 @@ body:has(.reservasi-page) {
   background-color: #ffffff !important;
   color: #333333 !important;
 
-  border-color: #c49b2e !important;
+  border-color: #2bb93e !important;
 
-  box-shadow: 0 0 0 3px rgba(196, 155, 46, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(43, 185, 62, 0.12) !important;
 
   outline: none;
 }
@@ -2615,14 +2615,14 @@ body:has(.reservasi-page) {
 }
 
 .admin-portfolio-tabs .nav-link:hover {
-  color: #e5bd45;
+  color: #55db67;
 }
 
 .admin-portfolio-tabs .nav-link.active {
-  color: #e5bd45;
+  color: #55db67;
   background: transparent;
   border: none;
-  border-bottom: 2px solid #e5bd45;
+  border-bottom: 2px solid #55db67;
 }
 
 /* AREA KONTEN */
@@ -2659,7 +2659,7 @@ body:has(.reservasi-page) {
 
 .admin-portfolio-card:hover {
   transform: translateY(-4px);
-  border-color: #c49b2e;
+  border-color: #2bb93e;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
@@ -2714,7 +2714,7 @@ body:has(.reservasi-page) {
 }
 
 .admin-portfolio-info h6 {
-  color: #e5bd45;
+  color: #55db67;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.5;
@@ -2752,7 +2752,7 @@ body:has(.reservasi-page) {
 
 .admin-portfolio-empty i {
   font-size: 35px;
-  color: #c49b2e;
+  color: #2bb93e;
 }
 
 .admin-portfolio-empty p {
@@ -2847,7 +2847,7 @@ body:has(.reservasi-page) {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
-  color: #a48651;
+  color: #4c9b57;
   margin-bottom: 25px;
 }
 
@@ -2997,7 +2997,7 @@ body:has(.reservasi-page) {
   font-size: 230px;
   font-weight: 900;
   line-height: 1;
-  color: rgba(197, 164, 109, 0.12);
+  color: rgba(89, 189, 102, 0.12);
 }
 
 .hero-bottom {
@@ -3456,7 +3456,7 @@ body:has(.reservasi-page) {
 }
 
 .user-home .hero-left h1 span {
-  color: #c5a46d !important;
+  color: #59bd66 !important;
 }
 
 /* Perbaiki ukuran gambar */
@@ -3484,7 +3484,7 @@ body:has(.reservasi-page) {
 ========================================= */
 
 .user-home {
-  --gold: #c5a46d;
+  --gold: #59bd66;
   --black: #101010;
   --light: #f5f4f1;
 
@@ -3526,7 +3526,7 @@ body:has(.reservasi-page) {
 .user-home .hero-tag,
 .user-home .section-label {
   display: inline-block;
-  color: #a48651;
+  color: #4c9b57;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -3676,7 +3676,7 @@ body:has(.reservasi-page) {
   font-size: 220px;
   font-weight: 900;
   line-height: 1;
-  color: rgba(197, 164, 109, 0.12);
+  color: rgba(89, 189, 102, 0.12);
 }
 
 .user-home .hero-bottom {
@@ -4444,7 +4444,7 @@ body {
 }
 
 .barber-info .reserve-btn:hover {
-  background: #c5a46d;
+  background: #59bd66;
   color: #fff;
 }
 
@@ -4507,7 +4507,7 @@ body {
 .reservasi-eyebrow,
 .form-eyebrow {
   display: block;
-  color: #bd9658;
+  color: #46b154;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2.5px;
@@ -4620,7 +4620,7 @@ body {
 .barber-role {
   display: block;
   margin-bottom: 12px;
-  color: #bd9658;
+  color: #46b154;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2.5px;
@@ -4642,7 +4642,7 @@ body {
 .profile-divider {
   width: 50px;
   height: 2px;
-  background: #c5a46d;
+  background: #59bd66;
   margin: 0 auto 20px;
 }
 
@@ -4662,7 +4662,7 @@ body {
 }
 
 .profile-description i {
-  color: #bd9658;
+  color: #46b154;
   font-size: 18px;
 }
 
@@ -4706,8 +4706,8 @@ body {
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: #f8f2e8;
-  color: #b18b4c;
+  background: #f3f3f3;
+  color: #46a453;
   font-size: 23px;
 }
 
@@ -4736,7 +4736,7 @@ body {
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #b18b4c;
+  color: #46a453;
   font-size: 17px;
   pointer-events: none;
 }
@@ -4756,9 +4756,9 @@ body {
 }
 
 .reservasi-input:focus {
-  border-color: #c5a46d;
+  border-color: #59bd66;
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(197, 164, 109, 0.12);
+  box-shadow: 0 0 0 3px rgba(89, 189, 102, 0.12);
 }
 
 .reservasi-input:read-only {
@@ -4832,7 +4832,7 @@ body {
 }
 
 .legend-available {
-  background: #c5a46d;
+  background: #59bd66;
 }
 
 .legend-selected {
@@ -4854,9 +4854,9 @@ body {
   gap: 6px;
   padding: 8px 5px;
   background: #fff;
-  border: 1px solid #c5a46d;
+  border: 1px solid #59bd66;
   border-radius: 8px;
-  color: #a78345;
+  color: #409a4c;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -4864,8 +4864,8 @@ body {
 }
 
 .time-slot-label:hover {
-  background: #f8f2e8;
-  border-color: #ad8544;
+  background: #f3f3f3;
+  border-color: #3e9e4b;
 }
 
 .time-slot-label i {
@@ -4879,7 +4879,7 @@ body {
 }
 
 .btn-check:focus-visible + .time-slot-label {
-  outline: 3px solid rgba(197, 164, 109, 0.3);
+  outline: 3px solid rgba(89, 189, 102, 0.3);
   outline-offset: 2px;
 }
 
@@ -4936,8 +4936,8 @@ body {
 }
 
 .btn-submit-reservasi:hover {
-  background: #bd9658;
-  border-color: #bd9658;
+  background: #46b154;
+  border-color: #46b154;
   color: #fff;
 }
 
@@ -5012,8 +5012,8 @@ body {
 
 .reservation-tabs .nav-link.active {
   background: transparent;
-  border-bottom: 2px solid #c5a46d;
-  color: #ad8544;
+  border-bottom: 2px solid #59bd66;
+  color: #3e9e4b;
 }
 
 .reservation-tab-content {
@@ -5087,7 +5087,7 @@ body {
 
 .gallery-empty i {
   font-size: 35px;
-  color: #c5a46d;
+  color: #59bd66;
 }
 
 .gallery-empty h5 {
@@ -5219,7 +5219,7 @@ body {
 
 .alert-reservasi {
   background: black;
-  border-radius: 0px 0px 30px 30px;
+  border-radius: 0px 0px 50px 50px;
   padding: 25px 30px;
   margin-bottom: 20px;
   color: white;
@@ -5239,20 +5239,20 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(217, 189, 104, 0.15);
+  background: rgba(95, 215, 111, 0.15);
   border-radius: 50%;
-  color: #e5c76d;
+  color: #70e17f;
   font-size: 26px;
 }
 
 .alert-reservasi-header h5 {
-  color: #e5c76d;
+  color: #70e17f;
   font-weight: 600;
   margin-bottom: 6px;
 }
 
 .alert-reservasi-header p {
-  color: #c5c1b5;
+  color: #c1c1c1;
   font-size: 13px;
   margin: 0;
 }
@@ -5271,8 +5271,8 @@ body {
   display: grid;
   grid-template-columns: 1fr 1.4fr 1.2fr;
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(217, 189, 104, 0.35);
-  color: #d9bd68;
+  border-bottom: 1px solid rgba(95, 215, 111, 0.35);
+  color: #5fd76f;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -5285,9 +5285,9 @@ body {
   grid-template-columns: 1fr 1.4fr 1.2fr;
   align-items: center;
   padding: 15px 16px;
-  border-bottom: 1px solid rgba(217, 189, 104, 0.2);
+  border-bottom: 1px solid rgba(95, 215, 111, 0.2);
   font-size: 13px;
-  color: #e5e2d8;
+  color: #e2e2e2;
 }
 
 .item-reservasi:last-child {
@@ -5295,7 +5295,7 @@ body {
 }
 
 .item-reservasi strong {
-  color: #e5c76d;
+  color: #70e17f;
 }
 
 /* Responsive */
@@ -5312,7 +5312,7 @@ body {
 }
 
 .item-reservasi strong {
-  color: #e5c76d;
+  color: #70e17f;
 }
 
 @media (max-width: 576px) {

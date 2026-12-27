@@ -74,7 +74,7 @@
             <div class="card-footer border-top d-flex justify-content-end gap-2">
               <a href="{{ route('admin.akunBarberman') }}" class="btn btn-label-secondary">Kembali</a>
               <button type="submit" class="btn btn-primary">
-                <i class="bx bx-save me-1"></i> Simpan Jadwal
+                <i class="ri-save-line me-1"></i> Simpan Jadwal
               </button>
             </div>
           @endif
@@ -93,7 +93,7 @@
           <li class="nav-item" role="presentation">
             <button class="nav-link active" id="admin-home-tab" data-bs-toggle="tab" data-bs-target="#admin-home-pane"
               type="button" role="tab" aria-controls="admin-home-pane" aria-selected="true">
-              <i class="bx bx-images me-1"></i>
+              <i class="ri-image-line me-1"></i>
               Portofolio
             </button>
           </li>
@@ -102,7 +102,7 @@
             <button class="nav-link" id="admin-certificate-tab" data-bs-toggle="tab"
               data-bs-target="#admin-certificate-pane" type="button" role="tab"
               aria-controls="admin-certificate-pane" aria-selected="false">
-              <i class="bx bx-certification me-1"></i>
+              <i class="ri-award-line me-1"></i>
               Sertifikat
             </button>
           </li>
@@ -139,7 +139,7 @@
               @empty
                 <div class="col-12">
                   <div class="admin-portfolio-empty">
-                    <i class="bx bx-images"></i>
+                    <i class="ri-image-line"></i>
                     <p>Belum ada portofolio.</p>
                   </div>
                 </div>
@@ -175,7 +175,7 @@
               @empty
                 <div class="col-12">
                   <div class="admin-portfolio-empty">
-                    <i class="bx bx-certification"></i>
+                    <i class="ri-award-line"></i>
                     <p>Belum ada sertifikat.</p>
                   </div>
                 </div>
@@ -203,14 +203,14 @@
     }
 
     .slot-jam:hover {
-      border-color: #696cff !important;
-      background-color: rgba(105, 108, 255, 0.04);
+      border-color: #229f33 !important;
+      background-color: rgba(34, 159, 51, 0.04);
     }
 
     .slot-jam:has(.item-jam:checked) {
-      border-color: #696cff !important;
-      background-color: rgba(105, 108, 255, 0.1);
-      color: #696cff;
+      border-color: #229f33 !important;
+      background-color: rgba(34, 159, 51, 0.1);
+      color: #229f33;
     }
   </style>
 
