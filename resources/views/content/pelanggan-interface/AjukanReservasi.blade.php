@@ -10,7 +10,7 @@
     <div class="reservasi-header">
       <div class="">
         <span class="reservasi-eyebrow">DIMENSI EVO HAIR STUDIO</span>
-        <h2 class="text-primary">Form Pengajuan Reservasi</h2>
+        <h2 class="text-dark">Form Pengajuan Reservasi</h2>
         <p>Temukan gaya terbaikmu bersama barberman pilihan.</p>
       </div>
 
@@ -43,7 +43,7 @@
 
             <span class="barber-role">PROFESSIONAL BARBER</span>
 
-            <h3 class="text-primary">{{ $barberman->nama_pegawai }}</h3>
+            <h3 class="text-dark">{{ $barberman->nama_pegawai }}</h3>
 
             <p class="profile-subtitle">
               Barberman DIMENSI EVO HAIR STUDIO
@@ -83,7 +83,7 @@
           <div class="reservation-form-header">
             <div>
               <span class="form-eyebrow">BOOKING INFORMATION</span>
-              <h3 class="text-primary">Detail Reservasi</h3>
+              <h3 class="text-dark">Detail Reservasi</h3>
               <p>Lengkapi informasi berikut untuk mengajukan reservasi.</p>
             </div>
 
@@ -150,7 +150,7 @@
                   <i class="ri-calendar-line"></i>
 
                   <input type="date" name="tanggal_reservasi" id="tanggal_reservasi" class="reservasi-input"
-                    min="{{ date('Y-m-d') }}" value="{{ date('Y-m-d') }}" required>
+                    min="{{ date('Y-m-d') }}" value="{{ date('Y-m-d') }}" onclick="showPicker()" required>
                 </div>
               </div>
 
@@ -159,7 +159,7 @@
 
                 <div class="schedule-heading">
                   <div>
-                    <h5 class="text-primary">Pilih Jam Reservasi</h5>
+                    <h5 class="text-dark">Pilih Jam Reservasi</h5>
                     <p>Silakan pilih salah satu waktu yang tersedia.</p>
                   </div>
 

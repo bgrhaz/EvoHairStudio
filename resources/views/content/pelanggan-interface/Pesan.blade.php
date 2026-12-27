@@ -82,7 +82,7 @@
       <!-- DAFTAR PESAN -->
       <div class="inbox-card">
         <div class="inbox-card-header">
-          <h4 class="text-black">Daftar Pesan</h4>
+          <h4 class="text-dark">Daftar Pesan</h4>
         </div>
 
         <div class="table-responsive">
