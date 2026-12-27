@@ -683,7 +683,7 @@ footer,
 }
 
 .barber-heading {
-  margin-bottom: 35px;
+  margin-bottom: 20px;
 }
 
 .barber-heading h2 {
@@ -736,11 +736,6 @@ footer,
   border-radius: 8px;
   text-decoration: none;
 }
-
-/* .reserve-btn:hover {
-  background: #111;
-  color: white;
-} */
 
 .reserve-btn-danger {
   display: block;
@@ -2835,6 +2830,7 @@ body:has(.reservasi-page) {
   gap: 60px;
   max-width: 1450px;
   margin: auto;
+  padding-bottom: 100px;
 }
 
 .hero-left {
@@ -3469,7 +3465,6 @@ body:has(.reservasi-page) {
 
 /* Responsif */
 @media (max-width: 992px) {
-
   .user-home .hero-left h1 {
     font-size: clamp(45px, 9vw, 70px);
   }
@@ -5211,6 +5206,85 @@ body {
 /* Bagian tentang */
 .customer-fullpage .about-section {
   width: 100%;
+}
+
+/* TABEL PENGINGAT JADWAL RESERVASI DI HALAMAN PELANGGAN */
+.reservasi-section {
+  background-color: #f5f4f2;
+  padding: 0.1px 0px;
+}
+
+.alert-reservasi {
+  background: black;
+  border-radius: 0px 0px 50px 50px;
+  padding: 25px 30px;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.alert-reservasi-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.alert-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(217, 189, 104, 0.15);
+  border-radius: 50%;
+  color: #e5c76d;
+  font-size: 26px;
+}
+
+.alert-reservasi-header h5 {
+  color: #e5c76d;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.alert-reservasi-header p {
+  color: #c5c1b5;
+  font-size: 13px;
+  margin: 0;
+}
+
+.list-reservasi {
+  margin-left: 66px;
+}
+
+.item-reservasi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  padding: 13px 16px;
+  border-top: 1px solid rgba(217, 189, 104, 0.2);
+  font-size: 13px;
+  color: #e5e2d8;
+}
+
+.item-reservasi strong {
+  color: #e5c76d;
+}
+
+@media (max-width: 576px) {
+  .alert-reservasi {
+    padding: 18px;
+  }
+
+  .list-reservasi {
+    margin-left: 0;
+  }
+
+  .item-reservasi {
+    flex-direction: column;
+    gap: 7px;
+  }
 }
 
 /* =========================================

@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Pegawai;
+use App\Models\Reservasi;
+use App\Models\Pelanggan;
 
 class pelangganController extends Controller
 {
@@ -14,11 +16,18 @@ class pelangganController extends Controller
    */
   public function index()
   {
+    $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
+    $reservasi = Reservasi::where('id_pelanggan', $pelanggan->id_pelanggan)
+      ->where('tanggal_reservasi', '>=', today())
+      ->where('jam_selesai', '>=', now())
+      ->where('status_reservasi', '=', 'belum selesai')
+      ->get();
+
     $pegawai = Pegawai::leftjoin('fotos', 'fotos.user_id', '=', 'pegawai.user_id')
       ->where('pegawai.status_aktif', 'aktif')
       ->select('pegawai.*', 'fotos.*')->get();
 
-    return view('content.pelanggan-interface.beranda', compact('pegawai'));
+    return view('content.pelanggan-interface.beranda', compact('pegawai', 'reservasi'));
   }
 
   /**

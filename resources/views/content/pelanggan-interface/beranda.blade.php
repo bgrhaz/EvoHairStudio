@@ -6,6 +6,43 @@
 
   <div class="user-home">
 
+    <section class="reservasi-section">
+
+      @if ($reservasi->isNotEmpty())
+        <div class="alert-reservasi p-2">
+          <div class="alert-reservasi-header p-2">
+            <div>
+              <h5>Anda Memiliki Jadwal Reservasi!</h5>
+              <p>
+                Anda memiliki {{ $reservasi->count() }} jadwal
+                reservasi di Dimensi Evo Hair Studio.
+              </p>
+            </div>
+          </div>
+
+          <div class="list-reservasi">
+            @foreach ($reservasi as $jadwal)
+              <div class="item-reservasi">
+                <span>
+                  <strong>{{ $jadwal->kode_reservasi }}</strong>
+                </span>
+
+                <span>
+                  {{ \Carbon\Carbon::parse($jadwal->tanggal_reservasi)->translatedFormat('d F Y') }}
+                </span>
+
+                <span>
+                  {{ substr($jadwal->jam_mulai, 0, 5) }}
+                  - {{ substr($jadwal->jam_selesai, 0, 5) }}
+                </span>
+              </div>
+            @endforeach
+          </div>
+        </div>
+      @endif
+
+    </section>
+
     {{-- HERO SECTION --}}
     <section class="hero-section" id="home">
 
@@ -72,11 +109,6 @@
 
         </div>
 
-      </div>
-
-      <div class="hero-bottom">
-        <span>DISCOVER YOUR STYLE</span>
-        <span>SCROLL TO EXPLORE ↓</span>
       </div>
 
     </section>
