@@ -1070,11 +1070,14 @@ body:has(.customer-fullpage) .content-backdrop {
 
   box-sizing: border-box;
 
-  border: 1px solid var(--devo-text);
+  border: 0px solid var(--devo-text);
   border-radius: 30px;
 
   text-decoration: none;
   color: var(--devo-text);
+}
+.btn-pelanggan span {
+  font-weight: bold;
 }
 
 .btn-pelanggan i {
