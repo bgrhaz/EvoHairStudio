@@ -572,7 +572,7 @@
 
           <div class="modal-header">
             <h5 class="modal-title">Berikan Pesan Kepada Pelanggan</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal">x</button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
 
           <div class="modal-body">
@@ -606,8 +606,7 @@
                   <input type="hidden" name="paket_layanan" id="paket_layanan">
                   <input type="hidden" name="jam_mulai" id="jam_mulai">
                   <input type="hidden" name="jam_selesai" id="jam_selesai">
-                  <input type="text" name="pesanPembatalan" class="form-control form-control-lg">
-                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">x</button>
+                  <input type="text" name="pesanPembatalan" class="form-control form-control-lg" placeholder="Berikan Alasan Pembatalan...">
                   <button type="submit" class="btn btn-danger">Membatalkan Reservasi</button>
 
                 </div>
@@ -704,10 +703,6 @@
                   @endforeach
 
                 </div>
-
-                <small class="text-muted">
-                  Jam berwarna merah berarti sudah dipesan.
-                </small>
               </div>
 
             </div>
