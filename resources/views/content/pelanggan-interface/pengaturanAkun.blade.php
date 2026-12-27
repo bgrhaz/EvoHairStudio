@@ -4,7 +4,7 @@
 
 @section('content')
 
-  <div class="row gy-6">
+  <div class="row gy-6 p-8">
     <div class="col-12">
       <div class="card account-settings">
         <div class="card-header">

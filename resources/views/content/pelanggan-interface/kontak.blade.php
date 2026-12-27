@@ -4,7 +4,7 @@
 
 @section('content')
 
-  <div class="row gy-6">
+  <div class="row gy-6 p-8">
 
     {{-- Header Halaman --}}
     <div class="col-12">

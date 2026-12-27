@@ -21,6 +21,11 @@
           </div>
 
           <div class="list-reservasi">
+            <div class="header-reservasi">
+              <span>Nomor Antrian</span>
+              <span>Tanggal Reservasi</span>
+              <span>Jadwal</span>
+            </div>
             @foreach ($reservasi as $jadwal)
               <div class="item-reservasi">
                 <span>
