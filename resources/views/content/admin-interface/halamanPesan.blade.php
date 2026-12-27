@@ -151,14 +151,14 @@
                   </td>
                   <td>
 
-                    <button type="button" class="btn btn-sm btn-primary" 
+                    <button type="button" class="btn btn-sm btn-primary"
                       data-bs-toggle="modal" data-bs-target="#modalBacaPesan"
                       data-nama-pengirim="{{ $pesan->nama_pengirim }}" data-email-pengirim="{{ $pesan->email }}"
                       data-tanggal-pesan="{{ $pesan->tanggal }}" data-subjek-pesan="{{ $pesan->subjek }}"
                       data-isi-pesan="{{ $pesan->pesan }}" data-id="{{ $pesan->id_pesan }}"
                       data-url="{{ route('admin.pesan.dibaca', $pesan->id_pesan) }}">
                       <i class="ri-eye-line"></i>
-                      Baca Pesan
+                      &nbsp;Baca Pesan
                     </button>
 
                   </td>
